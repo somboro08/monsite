@@ -1,0 +1,462 @@
+﻿# KOROGONE Somboro Georges
+
+**Mathematician • Software Engineer • AI Builder • Tech Entrepreneur**
+
+---
+
+# À propos
+
+Je suis **KOROGONE Somboro Georges**, étudiant en Mathématiques et Informatique, développeur logiciel et entrepreneur technologique basé au Bénin.
+
+Je travaille à l'intersection de plusieurs domaines :
+
+- Intelligence Artificielle
+- Développement logiciel
+- Architecture logicielle
+- Entrepreneuriat technologique
+- Digitalisation des entreprises
+- Recherche appliquée
+
+Ma vision est simple :
+
+> Construire des technologies africaines capables de résoudre des problèmes locaux tout en étant compétitives à l'échelle mondiale.
+
+Je m'intéresse particulièrement à la création d'outils logiciels qui augmentent les capacités humaines grâce à l'intelligence artificielle plutôt qu'à leur remplacement.
+
+---
+
+# Ce que je fais
+
+Je conçois des applications mobiles multiplateformes destinées aux entreprises, aux startups et aux organisations.
+
+Je développe des applications desktop modernes permettant d'automatiser des processus métiers complexes.
+
+Je construis des plateformes web modernes orientées SaaS.
+
+Je conçois des architectures logicielles évolutives capables de supporter des milliers d'utilisateurs.
+
+Je développe des APIs robustes et sécurisées.
+
+Je mets en place des bases de données performantes avec PostgreSQL, Supabase et d'autres technologies modernes.
+
+Je conçois des systèmes complets de gestion de données.
+
+Je crée des plateformes intégrant plusieurs services cloud.
+
+Je développe des assistants IA adaptés à des besoins métiers spécifiques.
+
+J'intègre les modèles de langage (LLMs) dans des applications réelles.
+
+Je construis des workflows d'automatisation alimentés par l'IA.
+
+Je développe des outils utilisant le traitement automatique du langage naturel (NLP).
+
+Je crée des solutions exploitant la vision par ordinateur lorsque cela est nécessaire.
+
+J'aide les entreprises à intégrer l'intelligence artificielle dans leurs processus métiers afin d'améliorer leur productivité.
+
+J'accompagne les équipes dans la digitalisation de leurs activités.
+
+Je transforme des processus manuels en solutions numériques.
+
+Je conçois des interfaces utilisateur modernes centrées sur l'expérience utilisateur.
+
+Je développe des systèmes de paiement numérique.
+
+Je travaille sur des solutions FinTech adaptées au contexte africain.
+
+Je développe des plateformes AgriTech.
+
+Je construis des solutions HealthTech.
+
+Je développe des outils EdTech.
+
+Je crée des plateformes collaboratives.
+
+Je réalise des prototypes fonctionnels permettant de tester rapidement de nouvelles idées.
+
+Je conçois des produits numériques depuis l'idée jusqu'au déploiement.
+
+Je réfléchis aux architectures des systèmes avant même leur implémentation afin de garantir leur évolutivité.
+
+Je réalise des démonstrations techniques (Proof of Concept) pour valider des innovations.
+
+Je travaille sur des outils permettant d'améliorer la collaboration entre les humains et l'intelligence artificielle.
+
+Je mène des recherches sur les usages pratiques de l'IA dans le contexte africain.
+
+Je participe à la conception de startups technologiques.
+
+Je conçois des stratégies de produits numériques.
+
+Je travaille sur la création d'écosystèmes technologiques autour de projets innovants.
+
+Je contribue à la vulgarisation de l'intelligence artificielle auprès des développeurs africains.
+
+Je développe des outils destinés aux chercheurs, aux étudiants et aux entrepreneurs.
+
+Je conçois des systèmes capables de rendre les technologies avancées plus accessibles au grand public.
+
+---
+
+# Domaines d'expertise
+
+- Intelligence Artificielle
+- Génération augmentée (RAG)
+- Agents IA
+- LLMs
+- Prompt Engineering
+- Développement Mobile
+- Développement Desktop
+- Développement Web
+- Backend
+- API REST
+- Bases de données
+- PostgreSQL
+- Supabase
+- Flutter
+- React Native
+- Electron
+- Next.js
+- Node.js
+- Python
+- Automatisation
+- Architecture logicielle
+- UX/UI
+- Entrepreneuriat
+- Gestion de produits numériques
+
+---
+
+# Technologies
+
+## Mobile
+
+- Flutter
+- React Native
+- Expo
+
+## Desktop
+
+- Electron
+
+## Frontend
+
+- React
+- Next.js
+
+## Backend
+
+- Node.js
+- Express
+
+## Base de données
+
+- PostgreSQL
+- SQLite
+- Supabase
+
+## IA
+
+- OpenAI
+- Deepgram
+- DeepFace
+- TensorFlow
+- OpenCV
+
+## Outils
+
+- Git
+- GitHub
+- Figma
+- Android Studio
+- VS Code
+
+---
+
+# Philosophie
+
+Je crois que les plus grandes innovations ne proviennent pas uniquement des modèles d'intelligence artificielle eux-mêmes.
+
+La véritable création de valeur réside dans la manière dont ces modèles sont intégrés aux processus humains, aux entreprises et aux produits numériques.
+
+Je m'intéresse particulièrement aux outils qui rendent l'IA plus accessible, plus intuitive et plus utile au quotidien.
+
+---
+
+# Initiatives
+
+## DevMa
+
+Club de développement informatique et de sciences appliquées.
+
+Objectifs :
+
+- Former les développeurs
+- Créer des projets collaboratifs
+- Organiser des challenges
+- Favoriser l'innovation
+- Construire une communauté technique.
+
+---
+
+## MR Lab (DeepMath Research Lab)
+
+Laboratoire dédié à la recherche appliquée en :
+
+- Intelligence artificielle
+- Mathématiques
+- Informatique
+- Innovation
+- Recherche scientifique
+
+Le laboratoire vise à produire des solutions adaptées aux problématiques africaines.
+
+---
+
+# Projets
+
+---
+
+# Yonwa
+
+## Domaine
+
+Tourisme
+
+## Description
+
+Yonwa est une plateforme destinée à promouvoir le tourisme local en mettant en valeur les destinations, artisans, guides, expériences culturelles et événements.
+
+Le projet vise à rendre le patrimoine africain plus visible grâce au numérique.
+
+Fonctionnalités :
+
+- découverte de destinations
+- expériences locales
+- actualités
+- réservation
+- artisans
+- guides
+- recommandations
+
+---
+
+# Corsia
+
+## Domaine
+
+FinTech
+
+Corsia est une solution de paiement numérique conçue pour résoudre le problème du manque de monnaie dans les commerces.
+
+Le projet repose sur plusieurs mécanismes :
+
+- QR Code
+- portefeuille numérique
+- Mobile Money
+- paiement instantané
+
+Objectif :
+
+Fluidifier les paiements quotidiens.
+
+---
+
+# Yobu
+
+## Domaine
+
+AgriTech
+
+Plateforme reliant directement les producteurs agricoles aux acheteurs.
+
+Objectifs :
+
+- améliorer la logistique
+- réduire les pertes
+- connecter les zones rurales aux villes
+- optimiser les chaînes d'approvisionnement
+
+Projet candidat au programme Tony Elumelu Foundation.
+
+---
+
+# Evalia
+
+## Domaine
+
+EdTech
+
+Plateforme d'évaluation numérique des étudiants.
+
+Versions :
+
+- Mobile Flutter
+- Desktop Electron
+
+Fonctionnalités :
+
+- évaluations
+- notes
+- statistiques
+- gestion des étudiants
+- tableaux de bord
+
+---
+
+# Fasthub
+
+Éditeur moderne orienté LaTeX.
+
+Fonctionnalités :
+
+- édition
+- génération PDF
+- sauvegarde cloud
+- synchronisation
+- collaboration
+
+---
+
+# AI Canvas
+
+Plateforme intelligente de structuration d'idées.
+
+Objectifs :
+
+- brainstorming
+- Five Whys
+- organisation des idées
+- amélioration des projets
+- assistance IA
+
+---
+
+# Healthy Voice Solution
+
+Solution destinée aux établissements de santé.
+
+Permet aux patients de transmettre leurs remarques grâce à :
+
+- QR Codes
+- WhatsApp
+- tableaux de bord
+
+---
+
+# Marketplace "J'achète"
+
+Marketplace destinée à valoriser les produits locaux.
+
+Fonctionnalités :
+
+- vendeurs
+- produits
+- recherche
+- catégories
+- paiement
+
+---
+
+# Azaka du Code
+
+Plateforme communautaire orientée développement logiciel.
+
+Fonctionnalités :
+
+- tableaux de bord
+- quiz
+- communauté
+- notifications
+- défis
+- progression
+
+---
+
+# ECOBEN
+
+Projet de gestion intelligente des déchets.
+
+Objectifs :
+
+- collecte
+- suivi
+- sensibilisation
+- optimisation
+
+---
+
+# Medilink Benin
+
+Projet de Dossier Médical Universel.
+
+Vision :
+
+Créer une plateforme permettant de centraliser les données médicales des patients tout en facilitant leur accès sécurisé.
+
+---
+
+# Diaspora Connect
+
+Projet explorant les solutions blockchain pour réduire le coût des transferts d'argent vers l'Afrique.
+
+---
+
+# Alibaba simplifié
+
+Projet de marketplace visant à faciliter l'accès des commerçants africains aux produits internationaux.
+
+---
+
+# IA pour la gestion des risques
+
+Projet de recherche sur l'utilisation de l'intelligence artificielle pour :
+
+- la détection des inondations
+- la qualité de l'eau
+- l'analyse des risques environnementaux
+
+---
+
+# Distinctions
+
+- Finaliste Falling Walls Lab Benin
+- Candidat Tony Elumelu Foundation
+- Sélectionné au programme TITA Skills
+- Candidat au MEST AI Startup Program
+
+---
+
+# Vision à long terme
+
+Construire un écosystème africain d'innovation capable de produire des entreprises technologiques de classe mondiale.
+
+Créer des outils qui démocratisent l'intelligence artificielle.
+
+Participer au développement d'une souveraineté technologique africaine.
+
+Contribuer à former une nouvelle génération de développeurs, chercheurs et entrepreneurs capables de construire les technologies de demain.
+
+---
+
+# Centres d'intérêt
+
+- Intelligence artificielle
+- Recherche
+- Mathématiques
+- Architecture logicielle
+- Startups
+- Entrepreneuriat
+- Innovation
+- Product Design
+- UX
+- Open Source
+- Éducation
+- Transformation numérique
+
+---
+
+# Objectif professionnel
+
+Créer des entreprises technologiques à fort impact capables de résoudre des problèmes concrets en Afrique grâce au logiciel, aux mathématiques et à l'intelligence artificielle.

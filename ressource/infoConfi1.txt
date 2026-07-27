@@ -1,0 +1,308 @@
+﻿Portfolio Professionnel
+
+Georges Korogoné Somboro
+
+Étudiant en Mathématiques et Informatique | Développeur Full Stack | Développeur Mobile | Développeur Desktop | Passionné d'Intelligence Artificielle et d'Innovation Numérique
+
+---
+
+À propos
+
+Je suis développeur Full Stack et étudiant en Mathématiques et Informatique, passionné par la conception de solutions numériques capables de répondre à des problématiques concrètes.
+
+Mon domaine d'expertise couvre le développement d'applications mobiles, web et desktop, la conception de systèmes d'information complexes, l'intégration de l'intelligence artificielle dans les processus métiers, ainsi que la création d'interfaces modernes, performantes et intuitives.
+
+J'accorde une importance particulière à la qualité du code, à l'expérience utilisateur et à l'architecture logicielle. Je développe principalement des solutions destinées aux secteurs de la santé, de l'éducation, de l'agriculture, des entreprises et de l'administration publique.
+
+Mon objectif est de concevoir des outils capables d'avoir un impact réel sur les populations et les organisations.
+
+---
+
+Ce que je fais
+
+Je conçois et développe des applications mobiles multiplateformes.
+
+Je développe des applications desktop professionnelles.
+
+Je réalise des applications web modernes.
+
+Je crée des systèmes d'information complets.
+
+Je construis des plateformes SaaS.
+
+Je développe des API et des backends sécurisés.
+
+Je conçois des bases de données relationnelles optimisées.
+
+Je mets en place des architectures cloud avec Supabase.
+
+Je réalise des interfaces utilisateur modernes et responsives.
+
+Je transforme des applications mobiles en véritables applications Desktop.
+
+J'optimise les performances des applications Flutter, React et React Native.
+
+Je développe des solutions utilisant l'Intelligence Artificielle.
+
+J'intègre des modèles d'IA dans des applications existantes.
+
+J'aide les entreprises à intégrer l'intelligence artificielle dans leurs processus métier.
+
+Je conçois des outils d'automatisation pour réduire les tâches répétitives.
+
+Je développe des assistants intelligents.
+
+Je réalise des systèmes de gestion documentaire.
+
+Je développe des plateformes collaboratives.
+
+Je conçois des systèmes médicaux numériques.
+
+Je développe des plateformes e-commerce.
+
+Je conçois des tableaux de bord analytiques.
+
+Je mets en place des systèmes de gestion des utilisateurs.
+
+Je développe des solutions sécurisées avec authentification.
+
+Je crée des systèmes de stockage de fichiers.
+
+Je conçois des architectures évolutives.
+
+Je développe des interfaces adaptées aux mobiles, tablettes et ordinateurs.
+
+Je participe à la conception de projets innovants basés sur l'IA.
+
+Je réalise le prototypage d'applications.
+
+Je transforme des idées en produits numériques complets.
+
+---
+
+Domaines d'intervention
+
+• Développement Mobile
+
+• Développement Desktop
+
+• Développement Web
+
+• Full Stack Development
+
+• Intelligence Artificielle
+
+• UI / UX Design
+
+• Architecture Logicielle
+
+• Gestion de Bases de Données
+
+• Intégration Cloud
+
+• Automatisation
+
+• Transformation Digitale
+
+• Innovation Technologique
+
+---
+
+Technologies
+
+Flutter
+
+React
+
+React Native
+
+Next.js
+
+Electron
+
+Supabase
+
+Firebase
+
+JavaScript
+
+TypeScript
+
+Node.js
+
+HTML
+
+CSS
+
+Git
+
+GitHub
+
+Docker
+
+WSL
+
+SQL
+
+---
+
+Projets
+
+1. DMU — Dossier Médical Universel
+
+Le Dossier Médical Universel (DMU) est une plateforme numérique destinée à centraliser l'ensemble des informations médicales d'un patient afin de faciliter leur consultation par les établissements de santé autorisés.
+
+Le projet comprend :
+
+- Gestion des patients
+- Gestion des consultations
+- Hospitalisations
+- Suivi des grossesses
+- Résultats d'analyses
+- Examens médicaux
+- Documents médicaux
+- Recherche avancée
+- Génération automatique de codes patients
+- Gestion des établissements de santé
+- Tableau de bord
+- Gestion des utilisateurs
+- Stockage sécurisé des documents
+- Version mobile
+- Version web
+- Version Desktop
+
+L'objectif est de contribuer à la modernisation du système de santé béninois.
+
+---
+
+2. AgriLink
+
+AgriLink est une plateforme numérique permettant aux producteurs agricoles de commercialiser directement leurs produits.
+
+Fonctionnalités :
+
+- Création de boutiques
+- Catalogue de produits
+- Gestion des commandes
+- Paiement électronique
+- Recherche intelligente
+- Gestion des producteurs
+- Gestion des clients
+- Tableau de bord
+- Administration
+
+Le projet vise à améliorer la commercialisation des produits agricoles locaux.
+
+---
+
+3. Shardoc
+
+Shardoc est une plateforme collaborative de partage de documents destinée principalement aux étudiants et enseignants.
+
+Fonctionnalités :
+
+- Téléchargement de documents
+- Recherche intelligente
+- Classement par catégories
+- Gestion des utilisateurs
+- Authentification
+- Partage sécurisé
+- Consultation en ligne
+
+---
+
+4. DevMa
+
+DevMa est une communauté orientée vers le développement informatique, l'innovation technologique et les sciences appliquées.
+
+Les objectifs sont :
+
+- Former les développeurs
+- Organiser des activités
+- Favoriser les collaborations
+- Partager les connaissances
+- Développer des projets communautaires
+
+---
+
+5. AI Interactive Learning Canvas
+
+Projet de plateforme EdTech utilisant l'Intelligence Artificielle pour créer un espace interactif d'apprentissage.
+
+Le système permet :
+
+- Création de cartes interactives
+- Visualisation dynamique
+- Génération automatique d'explications
+- Exécution de code
+- Animations pédagogiques
+- Collaboration
+- Assistance intelligente
+
+---
+
+6. Plateforme de gestion des stages
+
+Développement d'une plateforme permettant :
+
+- Dépôt de candidatures
+- Téléversement des documents
+- Gestion des étudiants
+- Validation des dossiers
+- Suivi des candidatures
+
+---
+
+Initiatives
+
+Falling Walls Lab Bénin
+
+Participation au programme d'innovation Falling Walls Lab avec un projet technologique à impact.
+
+---
+
+ANIP Challenge IA & Data
+
+Participation autour des problématiques liées à l'intelligence artificielle, à la reconnaissance faciale, à l'OCR et à l'exploitation des données.
+
+---
+
+Vision
+
+Je souhaite développer des technologies capables d'avoir un impact positif sur les populations africaines en proposant des solutions innovantes adaptées aux réalités locales.
+
+Mon ambition est de créer des plateformes numériques modernes intégrant l'intelligence artificielle afin d'améliorer les secteurs de la santé, de l'éducation, de l'agriculture, de l'administration et des entreprises.
+
+---
+
+Objectifs
+
+- Développer des solutions numériques à fort impact.
+- Contribuer à la transformation digitale en Afrique.
+- Promouvoir l'utilisation responsable de l'Intelligence Artificielle.
+- Construire des systèmes robustes, sécurisés et évolutifs.
+- Participer à des projets internationaux d'innovation.
+
+---
+
+Valeurs
+
+Innovation
+
+Qualité
+
+Collaboration
+
+Curiosité
+
+Apprentissage continu
+
+Impact social
+
+Excellence technique
+
+Créativité
+
+Responsabilité
+
+Amélioration continue

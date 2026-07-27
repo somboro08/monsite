@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Console Admin — Georges Somboro Korogone</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ── Admin-only layout ── */
+  body { background: var(--canvas); }
+
+  .admin-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  /* Admin header */
+  .admin-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+
+  .admin-brand-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #27C93F;
+    box-shadow: 0 0 6px #27C93F;
+  }
+
+  .admin-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Tab navigation */
+  .admin-tabs {
+    display: flex;
+    gap: 2px;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    overflow-x: auto;
+  }
+
+  .admin-tab {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding: 12px 18px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+    transition: color .2s ease;
+    text-transform: uppercase;
+  }
+
+  .admin-tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transition: transform .2s ease;
+  }
+
+  .admin-tab.is-active {
+    color: var(--ink);
+  }
+
+  .admin-tab.is-active::after {
+    transform: scaleX(1);
+  }
+
+  /* Main content area */
+  .admin-main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 32px;
+    width: 100%;
+  }
+
+  /* Panel */
+  .admin-panel {
+    display: none;
+  }
+
+  .admin-panel.is-active {
+    display: block;
+  }
+
+  /* Item list */
+  .admin-item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    margin-bottom: 20px;
+  }
+
+  .admin-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    transition: background-color .15s ease;
+  }
+
+  .admin-item:last-child {
+    border-bottom: none;
+  }
+
+  .admin-item:hover {
+    background: var(--canvas);
+  }
+
+  .admin-item-drag {
+    color: var(--muted);
+    cursor: grab;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  .admin-item-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .admin-item-name {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--ink);
+    margin: 0 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .admin-item-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .admin-item-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: var(--canvas);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .admin-item-img-placeholder {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    background: var(--canvas);
+    border: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 10px;
+    font-family: var(--font-mono);
+    text-align: center;
+  }
+
+  .admin-item-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .ib {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--canvas);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    transition: all .15s ease;
+    flex-shrink: 0;
+  }
+
+  .ib:hover { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+
+  .ib svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+  .ib-delete:hover { background: var(--pastel-red-bg); color: var(--pastel-red-fg); border-color: var(--pastel-red-fg); }
+
+  /* Add button */
+  .admin-add-item-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 20px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    width: 100%;
+    transition: all .2s ease;
+  }
+
+  .admin-add-item-btn:hover {
+    border-color: var(--pastel-blue-fg);
+    color: var(--pastel-blue-fg);
+    background: var(--pastel-blue-bg);
+  }
+
+  .admin-add-item-btn svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  /* Modal */
+  .a-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.38);
+    backdrop-filter: blur(4px);
+    padding: 20px;
+  }
+
+  .a-modal.is-open { display: flex; }
+
+  .a-modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 14px 48px rgba(0,0,0,.14);
+    animation: modalIn .3s cubic-bezier(.16,1,.3,1);
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(.96) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .a-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--canvas);
+  }
+
+  .a-modal-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .a-modal-close {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 16px;
+    transition: all .15s;
+  }
+
+  .a-modal-close:hover { background: var(--canvas); color: var(--ink); }
+
+  .a-modal-body {
+    padding: 24px 20px;
+  }
+
+  .a-field {
+    margin-bottom: 16px;
+  }
+
+  .a-field label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .a-field input,
+  .a-field textarea,
+  .a-field select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    padding: 10px 12px;
+    transition: border-color .2s;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .a-field input:focus,
+  .a-field textarea:focus,
+  .a-field select:focus {
+    border-color: var(--pastel-blue-fg);
+  }
+
+  .a-field textarea { min-height: 90px; resize: vertical; }
+
+  /* Image upload */
+  .img-upload-zone {
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    background: var(--canvas);
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .2s;
+    position: relative;
+  }
+
+  .img-upload-zone:hover {
+    border-color: var(--pastel-blue-fg);
+    background: var(--pastel-blue-bg);
+  }
+
+  .img-upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .img-upload-label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .img-preview {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-top: 10px;
+    display: none;
+    border: 1px solid var(--border);
+  }
+
+  .img-preview.is-visible { display: block; }
+
+  .img-url-display {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--pastel-blue-fg);
+    word-break: break-all;
+    margin-top: 6px;
+    display: none;
+  }
+
+  .img-url-display.is-visible { display: block; }
+
+  /* Modal footer */
+  .a-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .a-btn {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--canvas);
+    color: var(--ink-soft);
+    transition: all .2s;
+  }
+
+  .a-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+
+  .a-btn-primary {
+    background: var(--ink);
+    color: var(--bone);
+    border-color: var(--ink);
+  }
+
+  .a-btn-primary:hover {
+    background: var(--ink-soft);
+    border-color: var(--ink-soft);
+    color: var(--bone);
+  }
+
+  .a-btn-danger {
+    background: var(--pastel-red-bg);
+    color: var(--pastel-red-fg);
+    border-color: var(--pastel-red-fg);
+  }
+
+  /* Status indicator */
+  .admin-db-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .admin-db-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+
+  .admin-db-dot.connected { background: #27C93F; box-shadow: 0 0 5px #27C93F; }
+  .admin-db-dot.error { background: var(--pastel-red-fg); }
+
+  /* Section header */
+  .admin-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .admin-section-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .admin-section-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--canvas);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 9999px;
+  }
+
+  /* Spinner */
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-top-color: var(--ink);
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    display: inline-block;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Settings grid */
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .settings-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Confirm dialog */
+  .confirm-dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.4);
+    backdrop-filter: blur(3px);
+    padding: 20px;
+  }
+
+  .confirm-dialog.is-open { display: flex; }
+
+  .confirm-box {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 28px;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 12px 40px rgba(0,0,0,.16);
+    animation: modalIn .25s cubic-bezier(.16,1,.3,1);
+  }
+
+  .confirm-box h3 {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--ink);
+    margin: 0 0 10px;
+  }
+
+  .confirm-box p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 24px;
+    line-height: 1.6;
+  }
+
+  .confirm-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+</style>
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="admin-brand">
+      <div class="admin-brand-dot" id="admin-brand-dot"></div>
+      <span>Console Admin — G. Somboro Korogone</span>
+    </div>
+    <div class="admin-header-actions">
+      <div class="admin-db-status">
+        <div class="admin-db-dot" id="db-dot"></div>
+        <span id="db-status-label">Connexion…</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Changer de thème">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12h2.6M18.9 12h2.6M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-solar-light" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
+        <svg class="icon-solar-dark" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      </button>
+      <a href="index.html" class="a-btn" style="text-decoration:none;">← Retour au site</a>
+    </div>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="admin-tabs" id="admin-tabs">
+    <button class="admin-tab is-active" data-panel="projects">Projets</button>
+    <button class="admin-tab" data-panel="events">Événements</button>
+    <button class="admin-tab" data-panel="articles">Articles</button>
+    <button class="admin-tab" data-panel="experiences">Expérience</button>
+    <button class="admin-tab" data-panel="settings">Paramètres Hero</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+
+    <!-- ── Projects Panel ── -->
+    <section class="admin-panel is-active" id="panel-projects">
+      <div class="admin-section-head">
+        <h1 class="admin-section-title">Travaux sélectionnés</h1>
+        <span class="admin-section-count" id="count-projects">—</span>
+      </div>
+      <div class="admin-item-list" id="list-projects">
+        <div style="padding:32px;text-align:center;"><span class="spinner"></span></div>
+      </div>
+      <button class="admin-add-item-btn" id="btn-add-project">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Ajouter un projet
+      </button>
+    </section>
+
+    <!-- ── Events Panel ── -->
+    <section class="admin-panel" id="panel-events">
+      <div class="admin-section-head">
+        <h1 class="admin-section-title">Compétitions &amp; initiatives</h1>
+        <span class="admin-section-count" id="count-events">—</span>
+      </div>
+      <div class="admin-item-list" id="list-events">
+        <div style="padding:32px;text-align:center;"><span class="spinner"></span></div>
+      </div>
+      <button class="admin-add-item-btn" id="btn-add-event">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Ajouter un événement
+      </button>
+    </section>
+
+    <!-- ── Articles Panel ── -->
+    <section class="admin-panel" id="panel-articles">
+      <div class="admin-section-head">
+        <h1 class="admin-section-title">Notes &amp; analyses</h1>
+        <span class="admin-section-count" id="count-articles">—</span>
+      </div>
+      <div class="admin-item-list" id="list-articles">
+        <div style="padding:32px;text-align:center;"><span class="spinner"></span></div>
+      </div>
+      <button class="admin-add-item-btn" id="btn-add-article">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Ajouter un article
+      </button>
+    </section>
+
+    <!-- ── Experiences Panel ── -->
+    <section class="admin-panel" id="panel-experiences">
+      <div class="admin-section-head">
+        <h1 class="admin-section-title">Parcours &amp; expérience</h1>
+        <span class="admin-section-count" id="count-experiences">—</span>
+      </div>
+      <div class="admin-item-list" id="list-experiences">
+        <div style="padding:32px;text-align:center;"><span class="spinner"></span></div>
+      </div>
+      <button class="admin-add-item-btn" id="btn-add-experience">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Ajouter une ligne
+      </button>
+    </section>
+
+    <!-- ── Settings Panel ── -->
+    <section class="admin-panel" id="panel-settings">
+      <div class="admin-section-head">
+        <h1 class="admin-section-title">Paramètres Hero &amp; Statistiques</h1>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;">
+        <div class="settings-grid" id="settings-form-grid">
+          <div class="a-field" style="grid-column:1/-1">
+            <label>Texte eyebrow (bandeau sous la nav)</label>
+            <input type="text" id="s-eyebrow" placeholder="Disponible pour collaborations…">
+          </div>
+          <div class="a-field" style="grid-column:1/-1">
+            <label>Titre principal (HTML)</label>
+            <textarea id="s-name" rows="2" placeholder="Georges Somboro&lt;br&gt;Korogone"></textarea>
+          </div>
+          <div class="a-field" style="grid-column:1/-1">
+            <label>Sous-titre / description</label>
+            <textarea id="s-title" rows="2" placeholder="Entrepreneur tech…"></textarea>
+          </div>
+          <div class="a-field">
+            <label>Localisation</label>
+            <input type="text" id="s-location" placeholder="Cotonou, Bénin">
+          </div>
+          <div class="a-field">
+            <label>Affiliation</label>
+            <input type="text" id="s-affiliation" placeholder="FAST-UAC — MIA">
+          </div>
+          <div class="a-field">
+            <label>Rôle</label>
+            <input type="text" id="s-role" placeholder="Co-fondateur, MRL">
+          </div>
+          <div class="a-field">
+            <label>Statistique 1 (projets)</label>
+            <input type="number" id="s-stat-projects" placeholder="12">
+          </div>
+          <div class="a-field">
+            <label>Statistique 2 (structures)</label>
+            <input type="number" id="s-stat-structures" placeholder="3">
+          </div>
+          <div class="a-field">
+            <label>Statistique 3 (gain visé)</label>
+            <input type="number" id="s-stat-gain" placeholder="50">
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:20px;gap:10px;">
+          <button class="a-btn" id="btn-load-settings">Recharger</button>
+          <button class="a-btn a-btn-primary" id="btn-save-settings">Enregistrer</button>
+        </div>
+        <p id="settings-feedback" style="font-family:var(--font-mono);font-size:11.5px;color:var(--muted);margin:12px 0 0;text-align:right;"></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── Add / Edit Modal ── -->
+<div class="a-modal" id="item-modal">
+  <div class="a-modal-box">
+    <div class="a-modal-head">
+      <span class="a-modal-title" id="modal-title">Ajouter</span>
+      <button class="a-modal-close" id="modal-close">×</button>
+    </div>
+    <div class="a-modal-body" id="modal-body">
+      <!-- Dynamically filled -->
+    </div>
+    <div class="a-modal-footer">
+      <button class="a-btn" id="modal-cancel">Annuler</button>
+      <button class="a-btn a-btn-primary" id="modal-save">
+        <span id="modal-save-label">Enregistrer</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Confirm Dialog ── -->
+<div class="confirm-dialog" id="confirm-dialog">
+  <div class="confirm-box">
+    <h3>Confirmer la suppression</h3>
+    <p>Cette action est irréversible. L'élément sera définitivement supprimé de Supabase.</p>
+    <div class="confirm-actions">
+      <button class="a-btn" id="confirm-cancel">Annuler</button>
+      <button class="a-btn a-btn-danger" id="confirm-ok">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Error toast -->
+<div class="error-toast" id="error-toast" role="alert">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M12 8v4M12 16h.01"/>
+  </svg>
+  <span id="error-toast-msg">Erreur.</span>
+  <button class="error-toast-close" id="error-toast-close" aria-label="Fermer">×</button>
+</div>
+
+<!-- Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
