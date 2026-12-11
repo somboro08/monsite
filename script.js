@@ -1,316 +1,52 @@
-/* ===========================================================
-   Georges Somboro Korogone — Portfolio
-   script.js — Supabase-driven dynamic portfolio
-   =========================================================== */
-
+/* Portfolio — Georges Somboro Korogone
+   Contenu piloté par Supabase (admin.html), avec contenu local de secours. */
 (function () {
   "use strict";
 
-  // =========================================================
-  // 1. SUPABASE SETUP
-  // =========================================================
-  var supabase = null;
-  var supabaseReady = false;
-
+  var supabase = null, supabaseReady = false;
   try {
-    if (
-      typeof window.supabase !== 'undefined' &&
-      typeof SUPABASE_URL !== 'undefined' &&
-      SUPABASE_URL !== 'VOTRE_SUPABASE_URL'
-    ) {
+    if (typeof window.supabase !== 'undefined' && typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL !== 'VOTRE_SUPABASE_URL') {
       supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       supabaseReady = true;
     }
-  } catch (e) {
-    console.warn('[GSK] Supabase non initialisé :', e);
+  } catch (e) { console.warn('Supabase non initialisé', e); }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  // =========================================================
-  // 2. ERROR TOAST
-  // =========================================================
-  var errorToast = document.getElementById('error-toast');
-  var errorToastMsg = document.getElementById('error-toast-msg');
-  var errorToastClose = document.getElementById('error-toast-close');
-  var toastTimer = null;
-
-  function showError(msg) {
-    if (!errorToast) return;
-    if (errorToastMsg) errorToastMsg.textContent = msg || 'Impossible de charger les données.';
-    errorToast.classList.add('is-visible');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(hideError, 6000);
+  var toast = document.getElementById('error-toast'), toastMsg = document.getElementById('error-toast-msg'), toastTimer;
+  function showError(m) {
+    if (!toast) return;
+    toastMsg.textContent = m; toast.classList.add('is-visible');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove('is-visible'); }, 5000);
   }
 
-  function hideError() {
-    if (errorToast) errorToast.classList.remove('is-visible');
-  }
+  /* ---------- Projets : seuls ceux-ci sont affichés ---------- */
+  var KEEP = [
+    { match: /^fox\b/i, name: 'FOX', tag: 'EdTech', desc: "Plateforme d'apprentissage pour l'entrepreneuriat et les carrières tech : quiz, certificats et contenus par filière pour l'Afrique francophone." },
+    { match: /^diasporaconnect/i, name: 'DiasporaConnect', tag: 'Blockchain', desc: 'Transfert de fonds pour la diaspora sur Stellar/Soroban, avec smart contracts Rust et portefeuille Freighter.' },
+    { match: /^(casa)?flex\b/i, name: 'Flex', tag: 'Logement · En cours', desc: "Application mobile de logement pour les villes secondaires d'Afrique de l'Ouest (pilote à Parakou), avec trois rôles : voyageur, hôte et agent." },
+    { match: /^yonwa/i, name: 'Yonwa', tag: 'Tourisme & culture', desc: 'Valorisation du patrimoine culturel et touristique béninois : destinations, artisans, guides et événements.' },
+    { match: /^evalia/i, name: 'Evalia', tag: 'Évaluations', desc: "Évaluation numérique des étudiants, en versions mobile (Flutter) et desktop (Electron)." },
+    { match: /^paybubble/i, name: 'PayBubble SDK', tag: 'Paiement', desc: "Paiement en bulle flottante intégré aux réseaux sociaux, pour supprimer l'abandon d'achat dû aux redirections." },
+    { match: /^exalab/i, name: 'ExaLab', tag: 'Examens', desc: "Préparation aux examens avec l'IA (Gemini), éditeur LaTeX et chat en streaming, en Flutter." },
+    { match: /^eventflow/i, name: 'EventFlow Pro', tag: 'Concept', desc: "SaaS de gestion d'événements en Next.js et TypeScript : agenda récursif et emails multi-tenant." }
+  ];
 
-  if (errorToastClose) {
-    errorToastClose.addEventListener('click', hideError);
-  }
-
-  // =========================================================
-  // 3. STATUS BADGE HELPERS
-  // =========================================================
-  var STATUS_CLASSES = {
-    deployed: 'status-deployed',
-    production: 'status-deployed',
-    livré: 'status-deployed',
-    progress: 'status-progress',
-    'en cours': 'status-progress',
-    research: 'status-research',
-    recherche: 'status-research',
-    spécification: 'status-research',
-    draft: 'status-research',
-  };
-
-  function statusClass(status) {
-    if (!status) return 'status-research';
-    return STATUS_CLASSES[status.toLowerCase()] || 'status-research';
-  }
-
-  function zeroPad(n) {
-    return n < 10 ? '0' + n : '' + n;
-  }
-
-  // =========================================================
-  // 4. CARD IMAGE BACKGROUND HTML BUILDER
-  // =========================================================
-  function buildCardImageBg(imageUrl) {
-    if (!imageUrl) return '';
-    return (
-      '<div class="card-image-bg">' +
-        '<img src="' + imageUrl + '" alt="" loading="lazy">' +
-        '<div class="card-image-overlay"></div>' +
-      '</div>'
-    );
-  }
-
-  // =========================================================
-  // 5. RENDER FUNCTIONS
-  // =========================================================
-
-  /* ---------- Projects ---------- */
   function renderProjects(projects) {
-    var grid = document.getElementById('projects-grid');
-    if (!grid) return;
-
-    if (!projects || !projects.length) {
-      grid.innerHTML = '<p style="color:var(--muted);font-family:var(--font-mono);font-size:13px;">Aucun projet trouvé.</p>';
-      return;
-    }
-
+    var el = document.getElementById('projects-grid');
+    if (!el) return;
     var html = '';
-    projects.forEach(function (p, i) {
-      var isSpan2 = i === 0;
-      var stackTags = '';
-      if (p.stack && p.stack.length) {
-        p.stack.forEach(function (tag) {
-          stackTags += '<span class="stack-tag">' + esc(tag) + '</span>';
-        });
-      }
-
-      var hasImg = !!p.image_url;
-      html +=
-        '<article class="project-card' + (isSpan2 ? ' span-2' : '') + (hasImg ? '' : ' no-image') + ' reveal">' +
-          (hasImg ? buildCardImageBg(p.image_url) : '') +
-          '<div class="card-body">' +
-            '<div class="project-top">' +
-              '<span class="project-index">' + zeroPad(i + 1) + '</span>' +
-              '<span class="status-badge ' + statusClass(p.status) + '">' + esc(p.status_label || p.status || 'En cours') + '</span>' +
-            '</div>' +
-            '<h3 class="project-name">' + esc(p.name) + '</h3>' +
-            '<p class="project-desc">' + esc(p.description || '') + '</p>' +
-            (stackTags ? '<div class="project-stack">' + stackTags + '</div>' : '') +
-          '</div>' +
-        '</article>';
+    KEEP.forEach(function (k) {
+      var p = (projects || []).filter(function (x) { return k.match.test(x.name || ''); })[0];
+      if (!p && projects && projects.length) { /* absent de la base : contenu local */ }
+      html += '<div class="row"><h3>' + esc(k.name) + '</h3><p>' + esc(k.desc) + '</p><span class="tag">' + esc(k.tag) + '</span></div>';
     });
-
-    grid.innerHTML = html;
-    // Trigger reveal observer on newly injected elements
-    grid.querySelectorAll('.reveal').forEach(function (el) {
-      revealObserver.observe(el);
-    });
+    el.innerHTML = html;
   }
 
-  /* ---------- Project filter ---------- */
-  var currentFilter = 'all';
-
-  function renderProjectFilters(projects) {
-    var container = document.getElementById('project-filters');
-    if (!container) return;
-    var categories = {};
-    projects.forEach(function (p) {
-      if (p.category) categories[p.category] = true;
-    });
-    var allCategories = Object.keys(categories).sort();
-    var html = '<button class="filter-btn is-active" data-filter="all">Tous</button>';
-    allCategories.forEach(function (cat) {
-      html += '<button class="filter-btn" data-filter="' + cat + '">' + cat + '</button>';
-    });
-    container.innerHTML = html;
-    container.querySelectorAll('.filter-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        container.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('is-active'); });
-        btn.classList.add('is-active');
-        currentFilter = btn.getAttribute('data-filter');
-        var filtered = currentFilter === 'all' ? projects : projects.filter(function (p) { return p.category === currentFilter; });
-        renderProjects(filtered);
-      });
-    });
-  }
-
-  /* ---------- Fallback static projects ---------- */
-  var STATIC_PROJECTS = [
-    { slug: 'bitheque-saas', name: 'Bithèque — Plateforme SaaS', description: 'Plateforme SaaS de lecture et de gestion de livres numériques, avec sidebar collapsible, recherche full-text et fiche livre riche.', status: 'deployed', status_label: 'Livré', stack: ['Flutter', 'Web', 'Design system'], image_url: 'assets/projects/bitheque-saas/', github_url: '#', category: 'Web' },
-    { slug: 'bitheque-academique', name: 'Bithèque — Système de gestion (académique)', description: 'Système de gestion de bibliothèque en C avec MySQL et API REST en PHP — rapport de stage LaTeX complet (TikZ, tcolorbox).', status: 'deployed', status_label: 'Rapport', stack: ['C', 'MySQL', 'PHP', 'LaTeX'], image_url: 'assets/projects/bitheque-academique/', github_url: '#', category: 'Académique' },
-    { slug: 'fox', name: 'FOX — Plateforme EdTech', description: 'Plateforme d\'apprentissage pour l\'entrepreneuriat et les carrières tech, quiz, certificats et contenu filière pour l\'Afrique francophone.', status: 'progress', status_label: 'En cours', stack: ['Supabase', 'EdTech', 'Design system'], image_url: 'assets/projects/fox/', github_url: '#', category: 'EdTech' },
-    { slug: 'flowchat', name: 'FlowChat — Communication vocale', description: 'Prototype Flutter pour communication vocale-texte en temps réel, transcription IA, correction et modes de ton adaptatifs.', status: 'deployed', status_label: 'Prototype', stack: ['Flutter', 'IA', 'Temps réel'], image_url: 'assets/projects/flowchat/', github_url: '#', category: 'Mobile' },
-    { slug: 'prinfi', name: 'Prinfi — Impression & livraison', description: 'Plateforme Next.js intégrant paiements FedaPay, notifications WhatsApp (Twilio), suivi de commande et cache LRU.', status: 'deployed', status_label: 'Livré', stack: ['Next.js', 'Supabase', 'Twilio', 'FedaPay'], image_url: 'assets/projects/prinfi/', github_url: '#', category: 'Web' },
-    { slug: 'mikwabo-trips', name: 'MI KWABO Trips — Tourisme', description: 'Plateforme multi-pages pour la promotion du tourisme béninois : marketplace, tunnel de paiement et dashboards voyageurs/prestataires.', status: 'deployed', status_label: 'Production', stack: ['HTML', 'CSS', 'JavaScript'], image_url: 'assets/projects/mikwabo-trips/', github_url: '#', category: 'Web' },
-    { slug: 'diasporaconnect', name: 'DiasporaConnect — Blockchain', description: 'Solution de transfert de fonds pour la diaspora basée sur Stellar/Soroban, smart contracts Rust et portefeuille Freighter.', status: 'progress', status_label: 'Hackathon', stack: ['Stellar', 'Soroban', 'Rust', 'Blockchain'], image_url: 'assets/projects/diasporaconnect/', github_url: '#', category: 'Blockchain' },
-    { slug: 'ai-teaching-engine', name: 'AI Dynamic Teaching Engine', description: 'Canvas pédagogique piloté par LLMs (DSL JSON) avec rendu WebGL/WebGPU via PixiJS, Konva.js et Fabric.js.', status: 'research', status_label: 'Recherche', stack: ['PixiJS', 'Konva', 'LLM', 'WebGL'], image_url: 'assets/projects/ai-teaching-engine/', github_url: '#', category: 'IA' },
-    { slug: 'ideahub', name: 'IdeaHub — Marketplace d\'idées', description: 'Marketplace mondiale d\'idées B2C/B2B. Analyse des risques et priorisation du module B2B pour le MVP.', status: 'research', status_label: 'Concept', stack: ['Stratégie produit'], image_url: 'assets/projects/ideahub/', github_url: '#', category: 'Web' },
-    { slug: 'automatisation-saas', name: 'Plateforme d\'automatisation SaaS', description: 'Documentation technique et diagrammes UML pour plateforme d\'automatisation avec connecteurs Make, WhatsApp, CRM et ERP.', status: 'deployed', status_label: 'Docs', stack: ['FastAPI', 'PostgreSQL', 'UML'], image_url: 'assets/projects/automatisation-saas/', github_url: '#', category: 'Web' },
-    { slug: 'dmu-medilink', name: 'DMU / Medilink Bénin', description: 'Dossier Médical Universel — plateforme de centralisation des données patients pour les établissements de santé béninois.', status: 'research', status_label: 'Concept', stack: ['Flutter', 'Supabase', 'HealthTech'], image_url: 'assets/projects/dmu-medilink/', github_url: '#', category: 'HealthTech' },
-    { slug: 'yobu', name: 'Yobu — AgriTech', description: 'Plateforme connectant producteurs agricoles aux acheteurs, améliorant la logistique et réduisant les pertes post-récolte.', status: 'progress', status_label: 'En cours', stack: ['Flutter', 'Supabase', 'AgriTech'], image_url: 'assets/projects/yobu/', github_url: '#', category: 'AgriTech' },
-    { slug: 'shardoc', name: 'Shardoc — Partage de documents', description: 'Plateforme collaborative de partage de documents pour étudiants et enseignants, avec recherche intelligente et classement par catégories.', status: 'research', status_label: 'Concept', stack: ['Next.js', 'Supabase'], image_url: 'assets/projects/shardoc/', github_url: '#', category: 'EdTech' },
-    { slug: 'stages-platform', name: 'Plateforme de gestion des stages', description: 'Plateforme de dépôt de candidatures, téléversement de documents et suivi des dossiers de stage.', status: 'research', status_label: 'Concept', stack: ['Web', 'Base de données'], image_url: 'assets/projects/stages-platform/', github_url: '#', category: 'Web' },
-    { slug: 'yonwa', name: 'Yonwa — Tourisme & culture', description: 'Plateforme de valorisation du patrimoine culturel et touristique béninois : destinations, artisans, guides et événements.', status: 'progress', status_label: 'En cours', stack: ['Flutter', 'Web', 'Tourisme'], image_url: 'assets/projects/yonwa/', github_url: '#', category: 'Web' },
-    { slug: 'yorm', name: 'Yorm — Réseau social vocal', description: 'Réseau social de publication vocale pour professionnels ouest-africains, fil vertical TikTok-like, synthèse vocale OpenAI TTS.', status: 'progress', status_label: 'Prototype', stack: ['Flutter', 'Node.js', 'OpenAI', 'TypeScript'], image_url: 'assets/projects/yorm/', github_url: '#', category: 'Mobile' },
-    { slug: 'casaflex', name: 'CasaFlex — Logement', description: 'Plateforme mobile de logement pour villes secondaires d\'Afrique de l\'Ouest (pilote Parakou). Trois rôles : voyageur, hôte, agent.', status: 'progress', status_label: 'Prototype', stack: ['Flutter', 'Paiement mobile'], image_url: 'assets/projects/casaflex/', github_url: '#', category: 'Mobile' },
-    { slug: 'suena', name: 'SUEN / SUENA — Examens', description: 'Plateforme de gestion d\'examens multi-tenant offline-first avec chiffrement AES-256-GCM, SQLCipher et signatures HMAC.', status: 'progress', status_label: 'En cours', stack: ['Flutter', 'Electron', 'PostgreSQL', 'Cryptographie'], image_url: 'assets/projects/suena/', github_url: '#', category: 'EdTech' },
-    { slug: 'paybubble-sdk', name: 'PayBubble SDK — Paiement', description: 'SDK de paiement en bulle flottante intégré aux réseaux sociaux pour éliminer l\'abandon d\'achat lié aux redirections.', status: 'research', status_label: 'Prototype', stack: ['Flutter', 'Node.js', 'MTN MoMo', 'React'], image_url: 'assets/projects/paybubble-sdk/', github_url: '#', category: 'FinTech' },
-    { slug: 'evalia', name: 'Evalia — Évaluations', description: 'Plateforme d\'évaluation numérique des étudiants avec versions mobile (Flutter) et desktop (Electron).', status: 'research', status_label: 'Concept', stack: ['Flutter', 'Electron', 'Supabase'], image_url: 'assets/projects/evalia/', github_url: '#', category: 'EdTech' },
-    { slug: 'exalab', name: 'ExaLab — Préparation examens', description: 'Plateforme Flutter de préparation aux examens propulsée par l\'IA (Gemini), éditeur LaTeX, chat en streaming.', status: 'progress', status_label: 'En cours', stack: ['Flutter', 'Gemini', 'Supabase', 'IA'], image_url: 'assets/projects/exalab/', github_url: '#', category: 'EdTech' },
-    { slug: 'fasthub', name: 'Fasthub — Éditeur LaTeX', description: 'Éditeur LaTeX moderne avec génération PDF, sauvegarde cloud, synchronisation et collaboration.', status: 'research', status_label: 'Concept', stack: ['Web', 'LaTeX', 'Cloud'], image_url: 'assets/projects/fasthub/', github_url: '#', category: 'Web' },
-    { slug: 'corsia', name: 'Corsia — Paiement numérique', description: 'Solution de paiement QR Code et mobile money pour résoudre le problème de manque de monnaie dans les commerces.', status: 'research', status_label: 'Concept', stack: ['Flutter', 'Paiement mobile', 'QR'], image_url: 'assets/projects/corsia/', github_url: '#', category: 'FinTech' },
-    { slug: 'ai-canvas', name: 'AI Canvas — Structuration d\'idées', description: 'Plateforme intelligente de brainstorming et structuration d\'idées avec assistance IA (Five Whys, mind mapping).', status: 'research', status_label: 'Concept', stack: ['IA', 'Web'], image_url: 'assets/projects/ai-canvas/', github_url: '#', category: 'IA' },
-    { slug: 'healthy-voice', name: 'Healthy Voice Solution', description: 'Solution de transmission de remarques patients via QR Codes et WhatsApp avec tableaux de bord pour établissements de santé.', status: 'research', status_label: 'Concept', stack: ['Web', 'WhatsApp', 'HealthTech'], image_url: 'assets/projects/healthy-voice/', github_url: '#', category: 'HealthTech' },
-    { slug: 'jachete', name: 'Marketplace "J\'achète"', description: 'Marketplace de valorisation des produits locaux avec vendeurs, catégories, recherche et paiement intégré.', status: 'research', status_label: 'Concept', stack: ['Web', 'E-commerce'], image_url: 'assets/projects/jachete/', github_url: '#', category: 'Web' },
-    { slug: 'azaka-du-code', name: 'Azaka du Code — Communauté', description: 'Plateforme communautaire orientée développement logiciel avec quiz, défis, progression et tableaux de bord.', status: 'research', status_label: 'Concept', stack: ['Web', 'Communauté', 'Gamification'], image_url: 'assets/projects/azaka-du-code/', github_url: '#', category: 'Web' },
-    { slug: 'ecoben', name: 'ECOBEN — Gestion des déchets', description: 'Projet de gestion intelligente des déchets : collecte, suivi, sensibilisation et optimisation des filières de compostage.', status: 'research', status_label: 'Concept', stack: ['Web', 'Environnement'], image_url: 'assets/projects/ecoben/', github_url: '#', category: 'Web' },
-    { slug: 'alibaba-facilitator', name: 'Alibaba Import Facilitator', description: 'Plateforme permettant aux populations d\'Afrique de l\'Ouest de commander sur Alibaba et payer par Mobile Money.', status: 'research', status_label: 'Concept', stack: ['Web', 'E-commerce', 'Paiement mobile'], image_url: 'assets/projects/alibaba-facilitator/', github_url: '#', category: 'Web' },
-    { slug: 'creator-portability', name: 'Creator Audience Portability', description: 'Plateforme de portabilité d\'audience pour créateurs francophones WhatsApp-first, intégrant mobile money.', status: 'research', status_label: 'Réflexion', stack: ['Web', 'Paiement mobile'], image_url: 'assets/projects/creator-portability/', github_url: '#', category: 'Web' },
-    { slug: 'benin-startup-tracker', name: 'Bénin Startup Tracker', description: 'Base de données JSON de 70+ startups béninoises avec cartographie d\'intégration à l\'écosystème et notations.', status: 'deployed', status_label: 'Livré', stack: ['JSON', 'Data'], image_url: 'assets/projects/benin-startup-tracker/', github_url: '#', category: 'Web' },
-    { slug: 'nai-agent', name: 'N-AI — Agent Android', description: 'Agent Python basé sur ADB automatisant les interactions Android (défilement Facebook Lite, traitement Gemini Vision).', status: 'research', status_label: 'Prototype', stack: ['Python', 'ADB', 'Gemini Vision', 'FastAPI'], image_url: 'assets/projects/nai-agent/', github_url: '#', category: 'IA' },
-    { slug: 'eventflow-pro', name: 'EventFlow Pro', description: 'Plateforme SaaS de gestion d\'événements en Next.js/TypeScript, timeline d\'agenda récursive et multi-tenant email.', status: 'research', status_label: 'Concept', stack: ['Next.js', 'TypeScript', 'PostgreSQL'], image_url: 'assets/projects/eventflow-pro/', github_url: '#', category: 'Web' },
-    { slug: 'identitepro', name: 'IdentitéPro — Vérification', description: 'Application de vérification d\'identité numérique en Flutter/FastAPI avec synchronisation hors-ligne.', status: 'research', status_label: 'Concept', stack: ['Flutter', 'FastAPI', 'Offline-first'], image_url: 'assets/projects/identitepro/', github_url: '#', category: 'Mobile' },
-    { slug: 'ceg-atabenou', name: 'CEG Atabenou — Dossier institutionnel', description: 'Dossier complet de création d\'un Collège d\'Enseignement Général à Atabenou, commune de Banikoara.', status: 'deployed', status_label: 'Livré', stack: ['Word', 'Institutionnel'], image_url: 'assets/projects/ceg-atabenou/', github_url: '#', category: 'Institutionnel' },
-    { slug: 'ia-risques', name: 'IA pour la gestion des risques', description: 'Recherche sur l\'utilisation de l\'IA pour la détection des inondations, la qualité de l\'eau et l\'analyse des risques environnementaux.', status: 'research', status_label: 'Recherche', stack: ['Python', 'IA', 'Recherche'], image_url: 'assets/projects/ia-risques/', github_url: '#', category: 'Recherche' },
-  ];
-
-  /* ---------- Events ---------- */
-  function renderEvents(events) {
-    var list = document.getElementById('events-list');
-    if (!list) return;
-
-    if (!events || !events.length) {
-      list.innerHTML = '<p style="color:var(--muted);font-family:var(--font-mono);font-size:13px;">Aucun événement trouvé.</p>';
-      return;
-    }
-
-    var html = '';
-    events.forEach(function (e) {
-      html +=
-        '<div class="event-row reveal" data-kind="' + esc(e.kind || 'competition') + '">' +
-          '<span class="event-marker"></span>' +
-          '<div class="event-card">' +
-            '<div class="event-main">' +
-              '<span class="event-date">' + esc(e.date || '') + '</span>' +
-              '<h3 class="event-title">' + esc(e.title) + '</h3>' +
-              '<p class="event-desc">' + esc(e.description || '') + '</p>' +
-            '</div>' +
-            '<span class="event-place">' + esc(e.place || '') + '</span>' +
-          '</div>' +
-        '</div>';
-    });
-
-    list.innerHTML = html;
-    list.querySelectorAll('.reveal').forEach(function (el) {
-      revealObserver.observe(el);
-    });
-  }
-
-  var STATIC_EVENTS = [
-    { date: 'Juin 2026', title: 'TV5MONDE — Les Nouveaux Boss', description: 'Candidature avec DiasporaConnect, après une analyse comparative de huit projets candidats pour identifier la soumission la plus solide.', place: 'Compétition internationale', kind: 'competition' },
-    { date: '2026', title: 'FCI4Africa — Open Call 1', description: 'Candidature pour une subvention de 50 000 € destinée à Yobu, plateforme agritech.', place: 'Bénin / Europe', kind: 'competition' },
-    { date: '2026', title: 'MIABE Hackathon — Groupe 17', description: 'Documentation blockchain et UX complète de DiasporaConnect produite pour la phase de sélection du hackathon.', place: 'Hackathon régional', kind: 'competition' },
-    { date: '2025', title: 'Falling Walls Lab — Finaliste', description: 'Sélection en finale de la compétition internationale, présentant les travaux de recherche appliquée du Mathematicians Research Lab.', place: 'Compétition internationale', kind: 'competition' },
-    { date: '2024 — présent', title: 'Mathematicians Research Lab', description: 'Co-fondation d\'une structure de recherche appliquée en mathématiques.', place: 'Initiative propre', kind: 'initiative' },
-    { date: '2024 — présent', title: 'Club DevMa', description: 'Co-fondation d\'une communauté de développeurs étudiants à la FAST-UAC.', place: 'Initiative propre', kind: 'initiative' },
-  ];
-
-  /* ---------- Articles ---------- */
-  function renderArticles(articles) {
-    var grid = document.getElementById('articles-grid');
-    if (!grid) return;
-
-    if (!articles || !articles.length) {
-      grid.innerHTML = '<p style="color:var(--muted);font-family:var(--font-mono);font-size:13px;">Aucun article trouvé.</p>';
-      return;
-    }
-
-    var html = '';
-    articles.forEach(function (a) {
-      var hasImg = !!a.image_url;
-      html +=
-        '<article class="article-card reveal' + (hasImg ? '' : ' no-image') + '">' +
-          (hasImg ? buildCardImageBg(a.image_url) : '') +
-          '<div class="card-body">' +
-            '<span class="article-category">' + esc(a.category || '') + '</span>' +
-            '<h3 class="article-title">' + esc(a.title) + '</h3>' +
-            '<p class="article-excerpt">' + esc(a.excerpt || '') + '</p>' +
-            '<div class="article-meta">' +
-              '<span class="article-status"><span class="dot"></span>' + esc(a.status === 'published' ? 'Publié' : 'À paraître') + '</span>' +
-            '</div>' +
-          '</div>' +
-        '</article>';
-    });
-
-    grid.innerHTML = html;
-    grid.querySelectorAll('.reveal').forEach(function (el) {
-      revealObserver.observe(el);
-    });
-  }
-
-  var STATIC_ARTICLES = [
-    { category: 'Recherche', title: 'Compresser la trajectoire de diffusion sans perdre la qualité d\'image', excerpt: 'Travail sur Fast-Latent Basis : compression de trajectoire par SVD pour accélérer la génération par diffusion sur matériel limité.', status: 'draft', image_url: null },
-    { category: 'Notes techniques', title: 'Transcription vocale temps réel & UX mobile', excerpt: 'Le prototype FlowChat : défis UX et techniques de la transcription temps réel assistée par IA sur mobile.', status: 'draft', image_url: null },
-    { category: 'Écosystème', title: 'Offline-first : cahier des charges pour l\'Afrique', excerpt: 'Principes tirés du développement de SUENA et des plateformes santé pour concevoir des systèmes robustes en contexte à faible connectivité.', status: 'draft', image_url: null },
-    { category: 'Paiement', title: 'Mobile Money & intégrations locales', excerpt: 'Retour sur les intégrations MTN MoMo / FedaPay et les implications pour le e-commerce en Afrique francophone.', status: 'draft', image_url: null },
-    { category: 'Produit', title: 'Construire un MVP pour une marketplace d\'idées', excerpt: 'Stratégie produit pour IdeaHub : prioriser le B2B et limiter le périmètre pour éviter le problème œuf/poule.', status: 'draft', image_url: null },
-  ];
-
-  /* ---------- Experiences ---------- */
-  function renderExperiences(experiences) {
-    var list = document.getElementById('experiences-list');
-    if (!list) return;
-
-    if (!experiences || !experiences.length) {
-      list.innerHTML = '<p style="color:var(--muted);font-family:var(--font-mono);font-size:13px;">Aucune expérience trouvée.</p>';
-      return;
-    }
-
-    var html = '';
-    experiences.forEach(function (e) {
-      html +=
-        '<div class="ledger-row reveal">' +
-          '<span class="ledger-period">' + esc(e.period || '') + '</span>' +
-          '<div>' +
-            '<h3 class="ledger-role">' + esc(e.role) + '</h3>' +
-            '<p class="ledger-desc">' + esc(e.description || '') + '</p>' +
-          '</div>' +
-          '<span class="ledger-org">' + esc(e.org || '') + '</span>' +
-        '</div>';
-    });
-
-    list.innerHTML = html;
-    list.querySelectorAll('.reveal').forEach(function (el) {
-      revealObserver.observe(el);
-    });
-  }
-
+  /* ---------- Parcours ---------- */
   var STATIC_EXPERIENCES = [
     { period: '2023 — 2026', role: 'Étudiant en Licence 3 MIA', description: 'Licence en Mathématiques, Informatique et Applications à FAST — Université d\'Abomey-Calavi. Travaux académiques et rapport de stage (Bithèque).', org: 'FAST-UAC' },
     { period: '2024 — présent', role: 'Co-fondateur, Mathematicians Research Lab (MRL)', description: 'Lab de recherche appliquée — projets en optimisation de modèles IA (Fast-Latent Basis) et plateformes d\'intelligence économique.', org: 'MRL' },
@@ -319,272 +55,25 @@
     { period: '2026', role: 'Participant — MIABE Hackathon / Yobu / DiasporaConnect', description: 'Participation à des candidatures et hackathons régionaux pour les projets DiasporaConnect et Yobu.', org: 'Hackathons & concours' },
   ];
 
-  // =========================================================
-  // 6. SUPABASE DATA LOADERS
-  // =========================================================
-  function loadSection(tableName, orderCol, renderFn, staticFallback) {
-    if (!supabaseReady) {
-      renderFn(staticFallback);
-      return;
-    }
-
-    supabase
-      .from(tableName)
-      .select('*')
-      .order(orderCol, { ascending: true })
-      .then(function (res) {
-        if (res.error) {
-          console.error('[GSK] Erreur ' + tableName + ':', res.error);
-          showError('Erreur de chargement (' + tableName + '). Affichage du contenu local.');
-          renderFn(staticFallback);
-        } else if (!res.data || !res.data.length) {
-          // No data yet in DB → fall back to static content
-          renderFn(staticFallback);
-        } else {
-          renderFn(res.data);
-        }
-      })
-      .catch(function (err) {
-        console.error('[GSK] Réseau ' + tableName + ':', err);
-        showError('Connexion Supabase impossible. Affichage du contenu local.');
-        renderFn(staticFallback);
-      });
+  function renderExperiences(list) {
+    var el = document.getElementById('experiences-list');
+    if (!el) return;
+    el.innerHTML = (list || []).map(function (e) {
+      return '<div class="row exp"><span class="period">' + esc(e.period) + '</span>' +
+        '<div><h3>' + esc(e.role) + '</h3><p>' + esc(e.description) + '</p></div>' +
+        '<span class="tag">' + esc(e.org) + '</span></div>';
+    }).join('');
   }
 
-  function loadSettings() {
-    if (!supabaseReady) return;
-
-    supabase
-      .from('settings')
-      .select('key, value')
-      .then(function (res) {
-        if (res.error || !res.data) return;
-        var map = {};
-        res.data.forEach(function (row) { map[row.key] = row.value; });
-
-        var fields = {
-          'hero_eyebrow': 'hero-eyebrow-text',
-          'hero_name_html': 'hero-name',
-          'hero_title': 'hero-title',
-          'hero_location': 'hero-location',
-          'hero_affiliation': 'hero-affiliation',
-          'hero_role': 'hero-role',
-          'stat_projects': 'stat-projects',
-          'stat_structures': 'stat-structures',
-          'stat_gain': 'stat-gain',
-        };
-
-        Object.keys(fields).forEach(function (key) {
-          var el = document.getElementById(fields[key]);
-          if (el && map[key]) {
-            if (key === 'hero_name_html') {
-              el.innerHTML = map[key];
-            } else {
-              el.textContent = map[key];
-              if (key === 'stat_projects') el.setAttribute('data-count-to', map[key]);
-              if (key === 'stat_structures') el.setAttribute('data-count-to', map[key]);
-              if (key === 'stat_gain') el.setAttribute('data-count-to', map[key]);
-            }
-          }
-        });
-      })
-      .catch(function () { /* silent — non-critical */ });
+  function load(table, render, fallback) {
+    if (!supabaseReady) { render(fallback); return; }
+    supabase.from(table).select('*').order('sort_order', { ascending: true }).then(function (res) {
+      if (res.error) { showError('Chargement impossible (' + table + '). Contenu local affiché.'); render(fallback); }
+      else if (!res.data || !res.data.length) { render(fallback); }
+      else { render(res.data); }
+    }).catch(function () { showError('Connexion Supabase impossible.'); render(fallback); });
   }
 
-  // =========================================================
-  // 7. SCROLL-REVEAL (IntersectionObserver)
-  // =========================================================
-  var revealObserver;
-
-  if ('IntersectionObserver' in window) {
-    revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.07 });
-
-    document.querySelectorAll('.reveal').forEach(function (el) {
-      revealObserver.observe(el);
-    });
-  } else {
-    // Fallback: show everything immediately
-    document.querySelectorAll('.reveal').forEach(function (el) {
-      el.classList.add('is-visible');
-    });
-  }
-
-  // =========================================================
-  // 8. HERO COUNTER ANIMATIONS
-  // =========================================================
-  var counters = document.querySelectorAll('.hero-stat-num');
-
-  function animateCounter(el) {
-    var target = parseInt(el.getAttribute('data-count-to'), 10) || 0;
-    var duration = 1100;
-    var start = null;
-
-    function step(timestamp) {
-      if (!start) start = timestamp;
-      var progress = Math.min((timestamp - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.round(eased * target);
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      } else {
-        el.textContent = target;
-      }
-    }
-    requestAnimationFrame(step);
-  }
-
-  if (counters.length && 'IntersectionObserver' in window) {
-    var counterObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          counterObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.4 });
-
-    counters.forEach(function (c) { counterObserver.observe(c); });
-  }
-
-  // =========================================================
-  // 9. THEME TOGGLE (4-theme cycle)
-  // =========================================================
-  var root = document.documentElement;
-  var themeToggle = document.getElementById('theme-toggle');
-  var STORAGE_KEY = 'gsk-theme';
-  var themes = ['light', 'dark', 'solarized-light', 'solarized-dark'];
-
-  function setTheme(theme) {
-    root.setAttribute('data-theme', theme);
-    try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) { /* ignore */ }
-  }
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      var current = root.getAttribute('data-theme') || 'light';
-      var idx = themes.indexOf(current);
-      if (idx === -1) idx = 0;
-      setTheme(themes[(idx + 1) % themes.length]);
-    });
-  }
-
-  try {
-    if (!localStorage.getItem(STORAGE_KEY)) {
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (prefersDark) setTheme('dark');
-    }
-  } catch (e) { /* ignore */ }
-
-  // =========================================================
-  // 10. SCROLL PROGRESS RAIL
-  // =========================================================
-  var railFill = document.getElementById('scroll-rail-fill');
-
-  function updateScrollRail() {
-    var doc = document.documentElement;
-    var scrollTop = doc.scrollTop || document.body.scrollTop;
-    var scrollHeight = doc.scrollHeight - doc.clientHeight;
-    var pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-    if (railFill) railFill.style.width = pct + '%';
-  }
-
-  if (railFill) {
-    window.addEventListener('scroll', updateScrollRail, { passive: true });
-    updateScrollRail();
-  }
-
-  // =========================================================
-  // 11. MOBILE NAV TOGGLE
-  // =========================================================
-  var navToggle = document.getElementById('nav-toggle');
-  var mainNav = document.getElementById('main-nav');
-
-  if (navToggle && mainNav) {
-    navToggle.addEventListener('click', function () {
-      var open = mainNav.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-
-    mainNav.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        mainNav.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  // =========================================================
-  // 12. BOTTOM NAV ACTIVE STATE
-  // =========================================================
-  var bottomNavItems = document.querySelectorAll('.bottom-nav-item');
-
-  if (bottomNavItems.length) {
-    var sectionIds = ['top', 'about', 'competences', 'services', 'projets', 'experience', 'evenements', 'articles', 'contact'];
-    var sectionEls = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
-
-    window.addEventListener('scroll', function () {
-      var scrollY = window.scrollY || document.documentElement.scrollTop;
-      var current = 'top';
-
-      sectionEls.forEach(function (el) {
-        if (scrollY >= el.offsetTop - 100) {
-          current = el.id;
-        }
-      });
-
-      bottomNavItems.forEach(function (item) {
-        item.classList.toggle('is-active', item.dataset.section === current);
-      });
-    }, { passive: true });
-  }
-
-  // =========================================================
-  // 13. CONTACT FORM (placeholder)
-  // =========================================================
-  var contactForm = document.getElementById('contact-form');
-  var formNote = document.getElementById('form-note');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (formNote) {
-        formNote.textContent = 'Message reçu ! Je vous répondrai dans les 48h.';
-        formNote.style.color = 'var(--pastel-green-fg)';
-      }
-      contactForm.reset();
-    });
-  }
-
-  // =========================================================
-  // 14. UTILITY: HTML ESCAPE
-  // =========================================================
-  function esc(str) {
-    if (!str) return '';
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  // =========================================================
-  // 15. BOOTSTRAP — Load all sections
-  // =========================================================
-  // Load settings (hero texts from DB)
-  loadSettings();
-
-  // Load dynamic sections (with static fallback)
-  loadSection('projects',    'sort_order', function (data) { renderProjectFilters(STATIC_PROJECTS); renderProjects(data); }, STATIC_PROJECTS);
-  loadSection('events',      'sort_order', renderEvents,      STATIC_EVENTS);
-  loadSection('articles',    'sort_order', renderArticles,    STATIC_ARTICLES);
-  loadSection('experiences', 'sort_order', renderExperiences, STATIC_EXPERIENCES);
-
+  load('projects', renderProjects, []);
+  load('experiences', renderExperiences, STATIC_EXPERIENCES);
 })();

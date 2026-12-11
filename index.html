@@ -1,542 +1,76 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" href="/icon.png" />
+<link rel="icon" type="image/png" href="/icon.png">
 <title>Georges Somboro Korogone — Mathématicien & Architecte logiciel</title>
-<meta name="description" content="Portfolio de Georges Somboro Korogone, mathématicien-informaticien et entrepreneur basé à Cotonou, Bénin. Recherche appliquée, plateformes pour l'Afrique de l'Ouest.">
+<meta name="description" content="Portfolio de Georges Somboro Korogone, mathématicien-informaticien et entrepreneur basé à Cotonou, Bénin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- inline theme bootstrap to avoid flash -->
-<script>
-  (function(){
-    var saved = localStorage.getItem('gsk-theme');
-    var theme = saved || 'light';
-    document.documentElement.setAttribute('data-theme', theme);
-  })();
-</script>
-
-<div class="scroll-rail" aria-hidden="true"><div class="scroll-rail-fill" id="scroll-rail-fill"></div></div>
-
 <header class="site-header">
   <div class="wrap">
-    <a href="#top" class="brand">
-      <span class="brand-mark">G. Somboro Korogone</span>
-      <span class="brand-coords">— 06.36°N, 2.42°E</span>
-    </a>
-
-    <nav class="main-nav" id="main-nav">
+    <a href="#top" class="brand">Georges</a>
+    <nav class="main-nav">
       <a href="#about">À propos</a>
-      <a href="#competences">Compétences</a>
-      <a href="#services">Services</a>
       <a href="#projets">Projets</a>
-      <a href="#experience">Expérience</a>
-      <a href="#evenements">Événements</a>
-      <a href="#articles">Articles</a>
+      <a href="#parcours">Parcours</a>
       <a href="#contact">Contact</a>
     </nav>
-
-    <div class="header-actions">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Changer de thème">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12h2.6M18.9 12h2.6M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
-        <svg class="icon-solar-light" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
-        <svg class="icon-solar-dark" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
-      </button>
-      <a href="CV_Georges_Somboro_Korogone.pdf" class="nav-cta" target="_blank" rel="noopener">Télécharger le CV</a>
-      <a href="#contact" class="nav-cta">Me contacter</a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- ============ HERO — QUI JE SUIS ============ -->
   <section class="hero">
-    <svg class="hero-grid-bg" width="100%" height="100%" aria-hidden="true">
-      <defs>
-        <pattern id="gridPattern" width="56" height="56" patternUnits="userSpaceOnUse">
-          <path d="M 56 0 L 0 0 0 56" fill="none" stroke="var(--border)" stroke-width="1"/>
-        </pattern>
-        <radialGradient id="heroFade" cx="20%" cy="30%" r="65%">
-          <stop offset="0%" stop-color="var(--bone)" stop-opacity="0"/>
-          <stop offset="100%" stop-color="var(--bone)" stop-opacity="1"/>
-        </radialGradient>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#gridPattern)"/>
-      <rect width="100%" height="100%" fill="url(#heroFade)"/>
-    </svg>
-
-    <div class="wrap">
-      <div class="hero-copy">
-        <h1 class="hero-name" id="hero-name">Georges Somboro<br>Korogone</h1>
-
-        <p class="hero-title" id="hero-title">
-          <strong>Développeur Full Stack &amp; Mathématicien appliqué.</strong>
-          Je conçois des infrastructures logicielles — mobile, web, IA, paiement — pour les contextes où elles n'existent pas encore, depuis Cotonou.
-        </p>
-
-        <div class="hero-coords">
-          <span id="hero-location">Cotonou, Bénin</span>
-          <span class="sep">/</span>
-          <span id="hero-affiliation">FAST-UAC — MIA, Promotion 2021</span>
-          <span class="sep">/</span>
-          <span id="hero-role">Co-fondateur: YONWA , MRLab</span>
-        </div>
-
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <span class="hero-stat-num" id="stat-projects" data-count-to="30">0</span>
-            <span class="hero-stat-label">Projets &amp; concepts</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-num" id="stat-structures" data-count-to="3">0</span>
-            <span class="hero-stat-label">Structures co-fondées</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-num" id="stat-gain" data-count-to="50" data-suffix="×">0</span>
-            <span class="hero-stat-label">Gain visé — FLB</span>
-          </div>
-        </div>
-
-        <div class="hero-ctas">
-          <a href="#projets" class="btn btn-primary">Voir les projets</a>
-          <a href="#contact" class="btn btn-ghost">Discuter d'un projet</a>
-        </div>
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Georges Somboro<br>Korogone</h1>
+        <p class="hero-title">Développeur Full Stack &amp; Mathématicien appliqué.</p>
       </div>
-
-      <div class="hero-portrait">
-        <div class="portrait-glow"></div>
-        <div class="portrait-frame">
-          <img src="assets/georges.png" alt="Portrait de Georges Somboro Korogone">
-        </div>
-
-      </div>
+      <img class="portrait" src="assets/georges.png" alt="Portrait de Georges Somboro Korogone">
     </div>
   </section>
 
-  <!-- ============ À PROPOS — CE QUE JE FAIS ============ -->
   <section class="section" id="about">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <p class="section-eyebrow">À propos</p>
-          <h2 class="section-title">Qui je suis &amp; ce que je construis</h2>
-        </div>
-        <p class="section-intro">Étudiant en Mathématiques et Informatique (FAST-UAC), développeur full-stack et entrepreneur technologique, orienté vers des solutions à impact pour l'Afrique de l'Ouest.</p>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p>Je conçois et développe des applications mobiles, web et desktop complètes — du prototype à la mise en production — en intégrant l'intelligence artificielle, les paiements mobiles locaux (MTN MoMo, Moov Money, FedaPay, Wave) et des architectures offline-first pensées pour des contextes de connectivité limitée.</p>
-          <p>En parallèle, je mène une recherche appliquée en mathématiques autour de la compression et de l'accélération de modèles de diffusion (Fast-Latent Basis), avec pour fil conducteur l'idée que la vraie valeur d'une technologie se mesure à son utilité concrète, pas à sa sophistication.</p>
-
-          <h4>Domaines d'intervention</h4>
-          <ul class="domains-list">
-            <li>Développement Mobile, Web &amp; Desktop</li>
-            <li>Intelligence Artificielle &amp; automatisation (LLM, RAG, agents)</li>
-            <li>Paiement mobile &amp; intégrations locales</li>
-            <li>Architecture logicielle &amp; systèmes offline-first</li>
-            <li>Recherche appliquée en mathématiques</li>
-          </ul>
-        </div>
-
-        <aside class="about-side reveal">
-          <h4>Technologies</h4>
-          <ul class="tech-list">
-            <li>Flutter · React · React Native</li>
-            <li>Node.js · TypeScript · Next.js</li>
-            <li>Supabase · PostgreSQL · Firebase</li>
-            <li>Python · TensorFlow · OpenAI / Gemini</li>
-          </ul>
-          <p style="margin-top:14px"><a href="ressource/Portfolio_KOROGONE.docx" target="_blank" rel="noopener" class="btn btn-ghost">Télécharger le CV complet</a></p>
-        </aside>
+    <div class="wrap split">
+      <h2>À propos</h2>
+      <div>
+        <p class="lead">Étudiant en Mathématiques et Informatique à la FAST-UAC, je conçois des applications mobiles, web et desktop, du prototype à la mise en production, avec l'IA, les paiements mobiles locaux et une approche offline-first.</p>
+        <p class="stack">Flutter · React · Next.js · Node.js · TypeScript · Supabase · PostgreSQL · Python · Stellar / Soroban</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ COMPETENCES ============ -->
-  <section class="section" id="competences">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <p class="section-eyebrow">Outils &amp; terrain</p>
-          <h2 class="section-title">Une pile technique pensée pour le contexte ouest-africain</h2>
-        </div>
-        <p class="section-intro">Le offline-first et le bas-débit ne sont pas des contraintes à contourner, mais un principe de conception.</p>
-      </div>
-
-      <div class="skills-strip">
-        <div class="skill-block reveal">
-          <h4>Mobile &amp; Desktop</h4>
-          <ul>
-            <li>Flutter / Dart · Riverpod · GoRouter</li>
-            <li>React Native · Expo</li>
-            <li>Electron</li>
-            <li>SQLite / SQLCipher</li>
-          </ul>
-        </div>
-        <div class="skill-block reveal">
-          <h4>Web</h4>
-          <ul>
-            <li>Next.js / TypeScript</li>
-            <li>React · Tailwind CSS</li>
-            <li>HTML / CSS / JavaScript</li>
-          </ul>
-        </div>
-        <div class="skill-block reveal">
-          <h4>Backend &amp; données</h4>
-          <ul>
-            <li>Node.js / Express · NestJS · FastAPI</li>
-            <li>PostgreSQL · MySQL · Supabase</li>
-            <li>PHP (API REST) · C</li>
-          </ul>
-        </div>
-        <div class="skill-block reveal">
-          <h4>IA &amp; automatisation</h4>
-          <ul>
-            <li>LLMs (OpenAI, Gemini) · RAG · Agents</li>
-            <li>Prompt Engineering</li>
-            <li>Vision par ordinateur (DeepFace, OpenCV)</li>
-          </ul>
-        </div>
-        <div class="skill-block reveal">
-          <h4>Paiement &amp; intégrations</h4>
-          <ul>
-            <li>MTN MoMo · Moov Money · Orange Money · Wave</li>
-            <li>FedaPay · Twilio (WhatsApp)</li>
-          </ul>
-        </div>
-        <div class="skill-block reveal">
-          <h4>Blockchain &amp; Web3</h4>
-          <ul>
-            <li>Stellar (Horizon) · Soroban / Rust</li>
-            <li>Freighter · Stablecoins (USDC)</li>
-          </ul>
-        </div>
-        <div class="skill-block reveal">
-          <h4>Recherche &amp; mathématiques</h4>
-          <ul>
-            <li>Algèbre linéaire appliquée</li>
-            <li>Théorie des graphes</li>
-            <li>Python (data / ML) · TensorFlow</li>
-          </ul>
-        </div>
-        <div class="skill-block reveal">
-          <h4>Documentation &amp; design produit</h4>
-          <ul>
-            <li>LaTeX (TikZ, tcolorbox) · Word · PowerPoint</li>
-            <li>Systèmes de design (palettes, typographie)</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SERVICES ============ -->
-  <section class="section" id="services">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <p class="section-eyebrow">Collaboration</p>
-          <h2 class="section-title">Ce que je peux construire pour vous</h2>
-        </div>
-        <p class="section-intro">Des services concrets, du prototype à la mise en production, adaptés aux réalités du marché ouest-africain.</p>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-card reveal">
-          <span class="service-index">01</span>
-          <h3 class="service-title">Applications mobiles</h3>
-          <p class="service-desc">Conception et développement d'applications Flutter / React Native complètes, du prototype à la publication sur les stores.</p>
-        </div>
-        <div class="service-card reveal">
-          <span class="service-index">02</span>
-          <h3 class="service-title">Plateformes web &amp; SaaS</h3>
-          <p class="service-desc">Sites et applications web full-stack (Next.js, React, Node.js) connectés à des bases de données modernes (Supabase, PostgreSQL).</p>
-        </div>
-        <div class="service-card reveal">
-          <span class="service-index">03</span>
-          <h3 class="service-title">Applications desktop</h3>
-          <p class="service-desc">Outils de gestion et de synchronisation hors-ligne avec Electron, pour les contextes de connectivité limitée.</p>
-        </div>
-        <div class="service-card reveal">
-          <span class="service-index">04</span>
-          <h3 class="service-title">Intégration de l'IA</h3>
-          <p class="service-desc">Agents intelligents, automatisation par LLM, moteurs de recommandation et pipelines RAG intégrés à vos produits existants.</p>
-        </div>
-        <div class="service-card reveal">
-          <span class="service-index">05</span>
-          <h3 class="service-title">Paiement &amp; intégrations locales</h3>
-          <p class="service-desc">Mobile money (MTN MoMo, Moov, Orange, Wave), FedaPay, notifications WhatsApp — pour coller aux usages réels du marché.</p>
-        </div>
-        <div class="service-card reveal">
-          <span class="service-index">06</span>
-          <h3 class="service-title">Architecture &amp; blockchain</h3>
-          <p class="service-desc">Architectures logicielles évolutives, et solutions blockchain / Web3 appliquées (Stellar, Soroban) pour des cas d'usage concrets.</p>
-        </div>
-        <div class="service-card reveal">
-          <span class="service-index">07</span>
-          <h3 class="service-title">Design produit</h3>
-          <p class="service-desc">Systèmes de design complets : palettes, typographies, composants réutilisables, pour une identité visuelle propre à chaque projet.</p>
-        </div>
-        <div class="service-card reveal">
-          <span class="service-index">08</span>
-          <h3 class="service-title">Documents &amp; dossiers</h3>
-          <p class="service-desc">Rapports de stage, mémoires, dossiers institutionnels, pitchs et présentations — en LaTeX, Word ou PowerPoint.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROJETS ============ -->
   <section class="section" id="projets">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <p class="section-eyebrow">Travaux</p>
-          <h2 class="section-title">Construire ce qui manque, une plateforme à la fois</h2>
-        </div>
-        <p class="section-intro">Du prototype au backend en production — l'ensemble des projets et concepts menés en parallèle de mon parcours académique.</p>
-      </div>
-
-      <div class="project-filters" id="project-filters"></div>
-
-      <div class="bento" id="projects-grid">
-        <div class="skeleton-card span-2 project-card">
-          <div class="skeleton skeleton-img"></div>
-          <div class="skeleton-body">
-            <div class="skeleton sk-badge"></div>
-            <div class="skeleton sk-title"></div>
-            <div class="skeleton sk-line" style="width:90%"></div>
-            <div class="skeleton sk-line" style="width:75%"></div>
-            <div class="skeleton sk-line" style="width:55%"></div>
-          </div>
-        </div>
-        <div class="skeleton-card project-card">
-          <div class="skeleton skeleton-img"></div>
-          <div class="skeleton-body">
-            <div class="skeleton sk-badge"></div>
-            <div class="skeleton sk-title"></div>
-            <div class="skeleton sk-line" style="width:88%"></div>
-            <div class="skeleton sk-line" style="width:70%"></div>
-          </div>
-        </div>
-        <div class="skeleton-card project-card">
-          <div class="skeleton skeleton-img"></div>
-          <div class="skeleton-body">
-            <div class="skeleton sk-badge"></div>
-            <div class="skeleton sk-title"></div>
-            <div class="skeleton sk-line" style="width:80%"></div>
-            <div class="skeleton sk-line" style="width:65%"></div>
-          </div>
-        </div>
-        <div class="skeleton-card project-card">
-          <div class="skeleton skeleton-img"></div>
-          <div class="skeleton-body">
-            <div class="skeleton sk-badge"></div>
-            <div class="skeleton sk-title"></div>
-            <div class="skeleton sk-line" style="width:90%"></div>
-          </div>
-        </div>
-        <div class="skeleton-card project-card">
-          <div class="skeleton skeleton-img"></div>
-          <div class="skeleton-body">
-            <div class="skeleton sk-badge"></div>
-            <div class="skeleton sk-title"></div>
-            <div class="skeleton sk-line" style="width:82%"></div>
-          </div>
-        </div>
-        <div class="skeleton-card project-card">
-          <div class="skeleton skeleton-img"></div>
-          <div class="skeleton-body">
-            <div class="skeleton sk-badge"></div>
-            <div class="skeleton sk-title"></div>
-            <div class="skeleton sk-line" style="width:78%"></div>
-          </div>
-        </div>
-      </div>
+    <div class="wrap split">
+      <h2>Projets</h2>
+      <div class="list" id="projects-grid"></div>
     </div>
   </section>
 
-  <!-- ============ EXPERIENCE ============ -->
-  <section class="section" id="experience">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <p class="section-eyebrow">Parcours</p>
-          <h2 class="section-title">Expérience &amp; engagements</h2>
-        </div>
-        <p class="section-intro">Formation académique, structures co-fondées et reconnaissances obtenues en parallèle des projets menés.</p>
-      </div>
-
-      <div class="ledger" id="experiences-list">
-        <div class="skeleton-ledger">
-          <div class="skeleton sk-line" style="width:80%"></div>
-          <div>
-            <div class="skeleton sk-title" style="margin-bottom:10px"></div>
-            <div class="skeleton sk-line" style="width:100%"></div>
-            <div class="skeleton sk-line" style="width:88%;margin-top:8px"></div>
-          </div>
-          <div class="skeleton sk-line" style="width:60%;margin-left:auto"></div>
-        </div>
-        <div class="skeleton-ledger">
-          <div class="skeleton sk-line" style="width:70%"></div>
-          <div>
-            <div class="skeleton sk-title" style="margin-bottom:10px"></div>
-            <div class="skeleton sk-line" style="width:95%"></div>
-            <div class="skeleton sk-line" style="width:80%;margin-top:8px"></div>
-          </div>
-          <div class="skeleton sk-line" style="width:50%;margin-left:auto"></div>
-        </div>
-        <div class="skeleton-ledger">
-          <div class="skeleton sk-line" style="width:75%"></div>
-          <div>
-            <div class="skeleton sk-title" style="margin-bottom:10px"></div>
-            <div class="skeleton sk-line" style="width:90%"></div>
-          </div>
-          <div class="skeleton sk-line" style="width:55%;margin-left:auto"></div>
-        </div>
-      </div>
+  <section class="section" id="parcours">
+    <div class="wrap split">
+      <h2>Parcours</h2>
+      <div class="list" id="experiences-list"></div>
     </div>
   </section>
 
-  <!-- ============ EVENEMENTS ============ -->
-  <section class="section" id="evenements">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <p class="section-eyebrow">Compétitions &amp; initiatives</p>
-          <h2 class="section-title">Là où les projets prennent un visage public</h2>
-        </div>
-        <p class="section-intro">Compétitions auxquelles je participe et initiatives que je porte ou co-fonde.</p>
-      </div>
-
-      <div class="timeline" id="events-list">
-        <div class="skeleton-event">
-          <div class="skeleton sk-marker"></div>
-          <div class="sk-content">
-            <div class="skeleton sk-line" style="width:100px;height:11px"></div>
-            <div class="skeleton sk-title" style="width:55%"></div>
-            <div class="skeleton sk-line" style="width:90%"></div>
-            <div class="skeleton sk-line" style="width:75%"></div>
-          </div>
-        </div>
-        <div class="skeleton-event">
-          <div class="skeleton sk-marker"></div>
-          <div class="sk-content">
-            <div class="skeleton sk-line" style="width:80px;height:11px"></div>
-            <div class="skeleton sk-title" style="width:48%"></div>
-            <div class="skeleton sk-line" style="width:85%"></div>
-            <div class="skeleton sk-line" style="width:70%"></div>
-          </div>
-        </div>
-        <div class="skeleton-event">
-          <div class="skeleton sk-marker"></div>
-          <div class="sk-content">
-            <div class="skeleton sk-line" style="width:90px;height:11px"></div>
-            <div class="skeleton sk-title" style="width:60%"></div>
-            <div class="skeleton sk-line" style="width:80%"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ARTICLES ============ -->
-  <section class="section" id="articles">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <p class="section-eyebrow">Notes &amp; analyses</p>
-          <h2 class="section-title">Ce que les projets m'apprennent en chemin</h2>
-        </div>
-        <p class="section-intro">Réflexions techniques et de recherche, publiées au fil des projets en cours.</p>
-      </div>
-
-      <div class="articles-grid" id="articles-grid">
-        <div class="skeleton-article">
-          <div class="skeleton skeleton-img"></div>
-          <div class="skeleton-body">
-            <div class="skeleton sk-line" style="width:80px;height:10px"></div>
-            <div class="skeleton sk-title" style="width:85%"></div>
-            <div class="skeleton sk-line" style="width:90%"></div>
-            <div class="skeleton sk-line" style="width:75%"></div>
-          </div>
-        </div>
-        <div class="skeleton-article">
-          <div class="skeleton skeleton-img"></div>
-          <div class="skeleton-body">
-            <div class="skeleton sk-line" style="width:95px;height:10px"></div>
-            <div class="skeleton sk-title" style="width:78%"></div>
-            <div class="skeleton sk-line" style="width:88%"></div>
-            <div class="skeleton sk-line" style="width:68%"></div>
-          </div>
-        </div>
-        <div class="skeleton-article">
-          <div class="skeleton skeleton-img"></div>
-          <div class="skeleton-body">
-            <div class="skeleton sk-line" style="width:70px;height:10px"></div>
-            <div class="skeleton sk-title" style="width:80%"></div>
-            <div class="skeleton sk-line" style="width:92%"></div>
-            <div class="skeleton sk-line" style="width:72%"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section class="contact-section" id="contact">
-    <div class="wrap">
-      <div class="contact-grid">
-        <div class="reveal">
-          <h2 class="contact-lead">Une idée de plateforme à construire ? Parlons-en.</h2>
-          <p class="contact-sub">Ouvert aux collaborations de recherche, aux projets de plateformes pour l'Afrique de l'Ouest, et aux échanges techniques.</p>
-
-          <div class="contact-links">
-            <a class="contact-link" href="mailto:contact@georgessomboro.com">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-              georgeskorogone1@gmail.com
-            </a>
-            <a class="contact-link" href="https://www.linkedin.com/in/georgeskorogone" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M12 17v-4.5a2 2 0 0 1 4 0V17M12 12.5V17"/></svg>
-              LinkedIn — annonces MRL &amp; ambitions
-            </a>
-            <a class="contact-link" href="https://github.com/somboro08" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.69 0 3.85-2.35 4.7-4.58 4.94.36.31.68.92.68 1.85v2.75c0 .26.18.57.69.48A10 10 0 0 0 12 2Z"/></svg>
-              GitHub — code &amp; expérimentations
-            </a>
-            <a class="contact-link" href="https://korogone.site">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 21V3M5 10l7-7 7 7"/></svg>
-              korogone.site
-            </a>
-          </div>
-        </div>
-
-        <form class="reveal" id="contact-form">
-          <div class="field">
-            <label for="name">Nom</label>
-            <input type="text" id="name" name="name" placeholder="Votre nom" required>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="vous@exemple.com" required>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Décrivez votre projet ou votre question..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Envoyer le message</button>
-          <p class="form-note" id="form-note">Réponse habituelle en 48h.</p>
-        </form>
+  <section class="section" id="contact">
+    <div class="wrap split">
+      <h2>Contact</h2>
+      <div class="contact">
+        <a class="mail" href="mailto:georgeskorogone1@gmail.com">georgeskorogone1@gmail.com</a>
+        <p class="links">
+          <a href="https://www.linkedin.com/in/georgeskorogone" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/somboro08" target="_blank" rel="noopener">GitHub</a>
+        </p>
       </div>
     </div>
   </section>
@@ -546,52 +80,14 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Georges Somboro Korogone</span>
-    <div style="display: flex; gap: 16px; align-items: center;">
-      <a href="admin.html" class="admin-trigger-footer">Console Admin</a>
-      <a href="#top" class="footer-back-top">Haut de page ↑</a>
-    </div>
+    <a href="admin.html">Admin</a>
   </div>
 </footer>
 
-<nav class="bottom-nav" id="bottom-nav" aria-label="Navigation principale">
-  <a href="#top" class="bottom-nav-item is-active" data-section="top">
-    <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9.5a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>
-    Accueil
-  </a>
-  <a href="#services" class="bottom-nav-item" data-section="services">
-    <svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zM4 12h16v8H4z"/></svg>
-    Services
-  </a>
-  <a href="#projets" class="bottom-nav-item" data-section="projets">
-    <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg>
-    Projets
-  </a>
-  <a href="#articles" class="bottom-nav-item" data-section="articles">
-    <svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>
-    Articles
-  </a>
-  <a href="#contact" class="bottom-nav-item" data-section="contact">
-    <svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
-    Contact
-  </a>
-</nav>
+<div class="error-toast" id="error-toast" role="alert"><span id="error-toast-msg"></span></div>
 
-<!-- Error toast -->
-<div class="error-toast" id="error-toast" role="alert">
-  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-    <circle cx="12" cy="12" r="10"/>
-    <path d="M12 8v4M12 16h.01"/>
-  </svg>
-  <span id="error-toast-msg">Impossible de charger les données.</span>
-  <button class="error-toast-close" id="error-toast-close" aria-label="Fermer">×</button>
-</div>
-
-<!-- Supabase SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<!-- Config -->
 <script src="supabase-config.js"></script>
-<!-- Main script -->
-
 <script src="script.js"></script>
 </body>
 </html>
