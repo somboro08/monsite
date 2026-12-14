@@ -72,10 +72,10 @@ ul{list-style:none}
   .hero>.wrap{flex-direction:row;align-items:center;justify-content:space-between;gap:clamp(48px,6vw,96px)}
   .hero-copy{flex:1 1 auto;min-width:0;text-align:left}
   .hero-portrait{order:0;flex:0 0 auto;width:min(340px,30vw);max-width:none;margin-inline:18px}
-  .hero-name{font-size:clamp(2.1rem,4.6vw,4.2rem);rotate:-2.5deg;transform-origin:left center}
+  .hero-name{font-size:clamp(2.1rem,4.6vw,4.2rem);rotate:-2deg;transform-origin:left center}
   .hero-intro{margin:14px 0 0}
   .hero-ctas{justify-content:flex-start}
-  .portrait-frame{rotate:15deg}
+  .portrait-frame{rotate:7.5deg}
 }
 
 /* Sections */
