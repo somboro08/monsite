@@ -44,6 +44,10 @@ ul{list-style:none}
 /* Hero : portrait puis détails, centrés */
 .hero{padding:48px 0 88px;text-align:center}
 .hero>.wrap{display:flex;flex-direction:column;align-items:center;gap:32px}
+/* hero-top = nom + portrait (même ligne en desktop) ; hero-below = le reste, centré */
+.hero-top{display:flex;flex-direction:column;align-items:center;gap:32px;width:100%}
+.hero-below{width:100%;max-width:760px;text-align:center}
+.hero-below>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
 .hero-portrait{order:-1;width:100%;max-width:min(340px,max(240px,38vh))}
 .portrait-frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:24px;background:linear-gradient(180deg,var(--tint),color-mix(in srgb,var(--accent) 14%,var(--bg)));animation:portrait-in 1s cubic-bezier(.2,.7,.2,1) both}
 /* cadrage zoomé sur le visage */
@@ -69,13 +73,14 @@ ul{list-style:none}
    on coupe le débordement horizontal pour éviter une barre de défilement. */
 @media (min-width:761px){
   .hero{overflow-x:hidden;overflow-x:clip}
-  .hero>.wrap{flex-direction:row;align-items:center;justify-content:space-between;gap:clamp(48px,6vw,96px)}
+  /* nom à gauche + portrait à droite : seule cette ligne passe en horizontal */
+  .hero-top{flex-direction:row;align-items:center;justify-content:space-between;gap:clamp(48px,6vw,96px)}
   .hero-copy{flex:1 1 auto;min-width:0;text-align:left}
   .hero-portrait{order:0;flex:0 0 auto;width:min(340px,30vw);max-width:none;margin-inline:18px}
-  .hero-name{font-size:clamp(2.1rem,4.6vw,4.2rem);rotate:-2deg;transform-origin:left center}
-  .hero-intro{margin:14px 0 0}
-  .hero-ctas{justify-content:flex-start}
-  .portrait-frame{rotate:7.5deg}
+  .hero-name{font-size:clamp(2.1rem,4.6vw,4.2rem);rotate:2deg;transform-origin:left center}
+  /* titre, intro et boutons restent centrés sous la ligne */
+  .hero-below{margin:0 auto}
+  .portrait-frame{rotate:3deg}
 }
 
 /* Sections */
@@ -230,6 +235,7 @@ html[data-theme="dark"] .status-progress{background:#2e2614;color:#e3b95b}
   .portrait-frame{aspect-ratio:1/1;border-radius:0 0 28px 28px}
   .portrait-frame img{width:112%;left:-9.4%;top:-15.5%}
   .hero-copy{width:100%;padding:0 22px}
+  .hero-below{padding:0 22px}
   .hero-ctas{flex-direction:column}
   .section,.contact-section{padding:72px 0}
   .skills-strip,.services-grid{grid-template-columns:1fr}

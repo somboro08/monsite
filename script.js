@@ -794,7 +794,7 @@
 
       // zones à ne jamais toucher : texte et portrait (marge de 28px)
       hbKeep = [];
-      var zones = ['.hero-copy', '.portrait-frame'];
+      var zones = ['.hero-copy', '.portrait-frame', '.hero-below'];
       for (var i = 0; i < zones.length; i++) {
         var el = hbSection.querySelector(zones[i]);
         if (!el) continue;
