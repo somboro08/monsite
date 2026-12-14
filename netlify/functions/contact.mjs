@@ -1,5 +1,6 @@
 // Formulaire de contact : envoie le message à Georges, puis une confirmation au visiteur (Resend).
-// Variables d'environnement Netlify : RESEND_API_KEY, CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL.
+// Variables d'environnement Netlify : RESEND_API_KEY, EMAIL_FROM, EMAIL_FROM_NAME.
+// Facultative : CONTACT_TO_EMAIL (adresse qui reçoit les messages).
 
 const json = (status, body) => Response.json(body, { status });
 
@@ -46,11 +47,15 @@ export default async (req) => {
     return json(400, { error: 'invalid' });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.CONTACT_FROM_EMAIL;
-  const to = process.env.CONTACT_TO_EMAIL || 'georgeskorogone1@gmail.com';
-  if (!apiKey || !from) {
-    console.error('RESEND_API_KEY ou CONTACT_FROM_EMAIL manquant');
+  // retire les guillemets éventuellement saisis autour d'une valeur
+  const env = (key) => (process.env[key] || '').trim().replace(/^(["'])(.*)\1$/, '$2');
+  const apiKey = env('RESEND_API_KEY');
+  const fromEmail = env('EMAIL_FROM');
+  const fromName = env('EMAIL_FROM_NAME');
+  const from = fromName ? `${fromName} <${fromEmail}>` : fromEmail;
+  const to = env('CONTACT_TO_EMAIL') || 'georgeskorogone1@gmail.com';
+  if (!apiKey || !fromEmail) {
+    console.error('RESEND_API_KEY ou EMAIL_FROM manquant');
     return json(500, { error: 'not_configured' });
   }
 
