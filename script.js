@@ -639,7 +639,333 @@
   }
 
   // =========================================================
-  // 15. BOOTSTRAP — Load all sections
+  // 15. HERO BACKGROUND — rectangles & symboles mathématiques
+  // =========================================================
+  // Décor qui se dessine puis s'efface en boucle, derrière le hero.
+  //
+  // Pour ne pas perturber le chargement :
+  //   - aucun fichier externe, tout est dans script.js (déjà chargé en fin
+  //     de page, donc non bloquant) ;
+  //   - la boucle requestAnimationFrame s'arrête quand le hero est hors
+  //     écran, quand l'onglet est masqué et si l'utilisateur demande
+  //     moins d'animations (prefers-reduced-motion) ;
+  //   - cadence limitée à ~45 im/s, résolution bornée à 2x (devicePixelRatio) ;
+  //   - aucune lecture de mise en page dans la boucle (rectangles mesurés
+  //     uniquement au chargement, au redimensionnement et au thème).
+  //
+  // Pour ne pas passer sur le texte et le portrait :
+  //   - z-index:-1 + pointer-events:none (le contenu reste au-dessus) ;
+  //   - chaque forme est refusée si elle recouvre la boîte mesurée de
+  //     .hero-copy ou .portrait-frame (marge de 28px) ;
+  //   - opacité volontairement faible.
+  //
+  // Le curseur efface les formes proches : elles repartent ailleurs.
+  var heroBg = document.getElementById('hero-bg');
+
+  if (heroBg && heroBg.getContext && heroBg.parentElement) {
+    var hbCtx = heroBg.getContext('2d');
+    var hbSection = heroBg.parentElement;
+    var hbGlyphs = ['∫', '∑', '√', 'π', '∞', 'Δ', '∂', '±', '×', '≈', 'θ', 'λ', '∈', '∀', '∴', '≡', '∏', '∇', '⊕', '⊂'];
+    var hbCode = ['{ }', '[ ]', '( )', '</>', '=>', '->', 'const', 'fn()', '&&', '||', '===', '!==', '::', '/* */', '++', '--', '();', '#!', 'let', '=> {}', 'try', '&&=', '?:', '...'];
+    var hbShapes = [];
+    var hbKeep = [];
+    var hbW = 0, hbH = 0;
+    var hbAccentCss = 'rgb(15,107,79)', hbMutedCss = 'rgb(107,107,102)';
+    var hbPointer = { x: -9999, y: -9999, on: false };
+    var hbRunning = false, hbRaf = 0, hbLast = 0;
+    var hbVisible = true, hbPageVisible = !document.hidden;
+    var hbReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var hbHover = !window.matchMedia || window.matchMedia('(hover: hover)').matches;
+    var hbFrameGap = 1000 / 45; // ~45 im/s : fluidité suffisante, coût divisé
+
+    function hbToRgb(value) {
+      var v = String(value || '').trim();
+      var m = v.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+      if (m) {
+        var h = m[1];
+        if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+        return 'rgb(' + parseInt(h.slice(0, 2), 16) + ',' + parseInt(h.slice(2, 4), 16) + ',' + parseInt(h.slice(4, 6), 16) + ')';
+      }
+      if (/^rgb\(/.test(v)) return v;
+      return null;
+    }
+
+    function hbColors() {
+      var cs = getComputedStyle(document.documentElement);
+      hbAccentCss = hbToRgb(cs.getPropertyValue('--accent')) || 'rgb(15,107,79)';
+      hbMutedCss = hbToRgb(cs.getPropertyValue('--muted')) || 'rgb(107,107,102)';
+      for (var i = 0; i < hbShapes.length; i++) {
+        hbShapes[i].color = hbShapes[i].accent ? hbAccentCss : hbMutedCss;
+      }
+    }
+
+    function hbHitsKeep(x, y, w, h) {
+      for (var i = 0; i < hbKeep.length; i++) {
+        var k = hbKeep[i];
+        if (x < k.x + k.w && x + w > k.x && y < k.y + k.h && y + h > k.y) return true;
+      }
+      return false;
+    }
+
+    function hbNearPointer(x, y, r) {
+      var dx = x - hbPointer.x, dy = y - hbPointer.y;
+      return dx * dx + dy * dy < r * r;
+    }
+
+    // Cherche une position hors des zones de contenu, hors du curseur,
+    // et sans se superposer à une autre forme.
+    function hbPlace(s) {
+      for (var i = 0; i < 40; i++) {
+        var x = Math.random() * Math.max(1, hbW - s.w);
+        var y = Math.random() * Math.max(1, hbH - s.h);
+        if (hbHitsKeep(x, y, s.w, s.h)) continue;
+        if (hbPointer.on && hbNearPointer(x + s.w / 2, y + s.h / 2, 170)) continue;
+        var ok = true;
+        for (var j = 0; j < hbShapes.length; j++) {
+          var o = hbShapes[j];
+          var ddx = (x + s.w / 2) - (o.x + o.w / 2);
+          var ddy = (y + s.h / 2) - (o.y + o.h / 2);
+          if (ddx * ddx + ddy * ddy < 3600) { ok = false; break; } // centres à 60px mini
+        }
+        if (ok) { s.x = x; s.y = y; return true; }
+      }
+      return false;
+    }
+
+    function hbSeed() {
+      hbShapes = [];
+      // ~1 objet tous les 34 000 px², borné à 7..30 selon la taille du hero
+      var count = Math.round(Math.min(30, Math.max(7, (hbW * hbH) / 34000)));
+      for (var i = 0; i < count; i++) {
+        var s;
+        var roll = Math.random();
+        if (roll < 0.40) {
+          // symbole mathématique
+          var size = Math.round(22 + Math.random() * 34);
+          s = { kind: 1, glyph: hbGlyphs[(Math.random() * hbGlyphs.length) | 0], font: size, w: size, h: size };
+        } else if (roll < 0.70) {
+          // rectangle / cadre
+          s = { kind: 0, w: 46 + Math.random() * 120, h: 30 + Math.random() * 84, rad: Math.random() < 0.5 ? 0 : 7 };
+        } else {
+          // jeton de programme (monospace), largeur calculée sur le texte
+          var f = Math.round(13 + Math.random() * 7);
+          var tok = hbCode[(Math.random() * hbCode.length) | 0];
+          s = { kind: 2, code: tok, font: f, w: tok.length * f * 0.62 + 12, h: f * 1.7 };
+        }
+        s.rot = (Math.random() - 0.5) * 0.22;
+        s.alpha = 0.13 + Math.random() * 0.16;
+        s.accent = Math.random() < 0.55;
+        s.color = s.accent ? hbAccentCss : hbMutedCss;
+        s.phase = 'wait';
+        s.t = 0;
+        s.wait = Math.random() * 2600; // décalage : pas toutes en même temps
+        s.dur = 1;
+        s.hold = 1;
+        s.x = 0;
+        s.y = 0;
+        if (!hbPlace(s)) continue; // zone trop encombrée : on saute
+        hbShapes.push(s);
+      }
+    }
+
+    function hbMeasure() {
+      var rect = hbSection.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2); // borne la charge GPU
+      hbW = Math.max(1, Math.round(rect.width));
+      hbH = Math.max(1, Math.round(rect.height));
+      heroBg.width = Math.round(hbW * dpr);
+      heroBg.height = Math.round(hbH * dpr);
+      hbCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      hbColors();
+
+      // zones à ne jamais toucher : texte et portrait (marge de 28px)
+      hbKeep = [];
+      var zones = ['.hero-copy', '.portrait-frame'];
+      for (var i = 0; i < zones.length; i++) {
+        var el = hbSection.querySelector(zones[i]);
+        if (!el) continue;
+        var r = el.getBoundingClientRect();
+        hbKeep.push({ x: r.left - rect.left - 28, y: r.top - rect.top - 28, w: r.width + 56, h: r.height + 56 });
+      }
+      hbSeed();
+    }
+
+    function hbCursorFactor(s) {
+      if (!hbPointer.on) return 1;
+      var dx = (s.x + s.w / 2) - hbPointer.x;
+      var dy = (s.y + s.h / 2) - hbPointer.y;
+      var d2 = dx * dx + dy * dy;
+      var outer = 150, inner = 60;
+      if (d2 >= outer * outer) return 1;
+      var d = Math.sqrt(d2);
+      if (d <= inner) return 0;
+      return (d - inner) / (outer - inner);
+    }
+
+    function hbUpdate(dt) {
+      for (var i = 0; i < hbShapes.length; i++) {
+        var s = hbShapes[i];
+        s.t += dt;
+        if (s.phase === 'wait') {
+          if (s.t >= s.wait) { s.phase = 'draw'; s.t = 0; s.dur = 800 + Math.random() * 900; }
+        } else if (s.phase === 'draw') {
+          if (s.t >= s.dur) { s.phase = 'hold'; s.t = 0; s.hold = 2200 + Math.random() * 4200; }
+        } else if (s.phase === 'hold') {
+          if (s.t >= s.hold) { s.phase = 'fade'; s.t = 0; s.dur = 600 + Math.random() * 700; }
+        } else {
+          if (s.t >= s.dur) {
+            s.phase = 'wait'; s.t = 0; s.wait = 300 + Math.random() * 2200;
+            hbPlace(s); // se redessine ailleurs
+          }
+        }
+      }
+    }
+
+    function hbRender() {
+      hbCtx.clearRect(0, 0, hbW, hbH);
+      for (var i = 0; i < hbShapes.length; i++) {
+        var s = hbShapes[i];
+        if (s.phase === 'wait') continue;
+
+        var p = 1; // avancement du tracé
+        if (s.phase === 'draw') p = Math.min(1, s.t / s.dur);
+
+        var fade = 1; // opacité de la phase de sortie
+        if (s.phase === 'fade') fade = 1 - Math.min(1, s.t / s.dur);
+
+        var factor = hbCursorFactor(s); // effacement près du curseur
+        var alpha = s.alpha * fade * factor;
+        if (p <= 0 || alpha <= 0.004) continue;
+
+        hbCtx.save();
+        hbCtx.translate(s.x + s.w / 2, s.y + s.h / 2);
+        hbCtx.rotate(s.rot);
+        hbCtx.globalAlpha = alpha;
+        hbCtx.strokeStyle = s.color;
+        hbCtx.fillStyle = s.color;
+        hbCtx.lineWidth = 1.25;
+
+        if (s.kind === 0) {
+          // rectangle : tracé progressif (dash) — « se dessine »
+          var per = 2 * (s.w + s.h);
+          hbCtx.setLineDash([per * p, per]);
+          hbCtx.beginPath();
+          if (typeof hbCtx.roundRect === 'function') hbCtx.roundRect(-s.w / 2, -s.h / 2, s.w, s.h, s.rad);
+          else hbCtx.rect(-s.w / 2, -s.h / 2, s.w, s.h);
+          hbCtx.stroke();
+          hbCtx.setLineDash([]);
+        } else {
+          // symbole mathématique ou jeton de code : révélation de gauche à
+          // droite, effet « qui s'écrit »
+          hbCtx.font = s.kind === 2
+            ? '400 ' + s.font + 'px ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace'
+            : '500 ' + s.font + 'px "Schibsted Grotesk", system-ui, sans-serif';
+          hbCtx.textAlign = 'center';
+          hbCtx.textBaseline = 'middle';
+          hbCtx.beginPath();
+          hbCtx.rect(-s.w / 2, -s.h / 2, s.w * p, s.h);
+          hbCtx.clip();
+          hbCtx.fillText(s.kind === 2 ? s.code : s.glyph, 0, 1);
+        }
+        hbCtx.restore();
+      }
+    }
+
+    function hbLoop(ts) {
+      hbRaf = 0;
+      if (!hbRunning) return;
+      hbRaf = requestAnimationFrame(hbLoop);
+      if (!hbLast) { hbLast = ts; return; }
+      var dt = ts - hbLast;
+      if (dt < hbFrameGap) return; // cadence bornée
+      hbLast = ts;
+      if (dt > 120) dt = 120; // onglet revenu : pas de saut géant
+      hbUpdate(dt);
+      hbRender();
+    }
+
+    function hbStart() {
+      if (hbRunning || hbReduce || !hbVisible || !hbPageVisible) return;
+      hbRunning = true;
+      hbLast = 0;
+      hbRaf = requestAnimationFrame(hbLoop);
+    }
+
+    function hbStop() {
+      hbRunning = false;
+      if (hbRaf) { cancelAnimationFrame(hbRaf); hbRaf = 0; }
+    }
+
+    // --- mesures : uniquement au chargement / resize / thème (jamais dans la boucle)
+    var hbResizePending = false;
+    function hbOnResize() {
+      if (hbResizePending) return;
+      hbResizePending = true;
+      requestAnimationFrame(function () {
+        hbResizePending = false;
+        hbMeasure();
+        if (hbReduce) hbRender();
+      });
+    }
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(hbOnResize).observe(hbSection);
+    } else {
+      window.addEventListener('resize', hbOnResize, { passive: true });
+    }
+
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () {
+        hbColors();
+        if (hbReduce) hbRender();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+
+    // --- pause hors écran / onglet masqué
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        hbVisible = entries[0].isIntersecting;
+        if (hbVisible) hbStart(); else hbStop();
+      }, { rootMargin: '150px' }).observe(hbSection);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      hbPageVisible = !document.hidden;
+      if (hbPageVisible) hbStart(); else hbStop();
+    });
+
+    // --- curseur (passif, et seulement s'il y a un vrai pointeur)
+    if (hbHover) {
+      hbSection.addEventListener('pointermove', function (e) {
+        var r = hbSection.getBoundingClientRect();
+        hbPointer.x = e.clientX - r.left;
+        hbPointer.y = e.clientY - r.top;
+        hbPointer.on = true;
+      }, { passive: true });
+
+      hbSection.addEventListener('pointerleave', function () {
+        hbPointer.on = false;
+        hbPointer.x = -9999;
+        hbPointer.y = -9999;
+      }, { passive: true });
+    }
+
+    // La police du titre change la taille du texte : on remesure une fois
+    // les polices chargées pour que les zones de contenu soient exactes.
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () {
+        hbMeasure();
+        if (hbReduce) hbRender();
+      });
+    }
+
+    hbMeasure();
+    if (hbReduce) hbRender(); // image fixe, sans animation
+    else hbStart();
+  }
+
+  // =========================================================
+  // 16. BOOTSTRAP — Load all sections
   // =========================================================
   // Load settings (hero texts from DB)
   loadSettings();
