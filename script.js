@@ -171,11 +171,11 @@
   var STATIC_PROJECTS = [
     { slug: 'bitheque-saas', name: 'Bithèque — Plateforme SaaS', description: 'Plateforme SaaS de lecture et de gestion de livres numériques, avec sidebar collapsible, recherche full-text et fiche livre riche.', status: 'deployed', status_label: 'Livré', stack: ['Flutter', 'Web', 'Design system'], image_url: 'assets/projects/bitheque-saas/', github_url: '#', category: 'Web' },
     { slug: 'bitheque-academique', name: 'Bithèque — Système de gestion (académique)', description: 'Système de gestion de bibliothèque en C avec MySQL et API REST en PHP — rapport de stage LaTeX complet (TikZ, tcolorbox).', status: 'deployed', status_label: 'Rapport', stack: ['C', 'MySQL', 'PHP', 'LaTeX'], image_url: 'assets/projects/bitheque-academique/', github_url: '#', category: 'Académique' },
-    { slug: 'fox', name: 'FOX — Plateforme EdTech', description: 'Plateforme d\'apprentissage pour l\'entrepreneuriat et les carrières tech, quiz, certificats et contenu filière pour l\'Afrique francophone.', status: 'progress', status_label: 'En cours', stack: ['Supabase', 'EdTech', 'Design system'], image_url: 'assets/projects/fox/', github_url: '#', category: 'EdTech' },
+    { slug: 'fox', name: 'FOX — Plateforme EdTech', description: 'Apprentissage de l\'entrepreneuriat et des métiers tech pour l\'Afrique francophone : contenus par filière, quiz et certificats.', status: 'progress', status_label: 'En cours', stack: ['Supabase', 'EdTech', 'Design system'], image_url: 'assets/projects/fox/', github_url: '#', category: 'EdTech' },
     { slug: 'flowchat', name: 'FlowChat — Communication vocale', description: 'Prototype Flutter pour communication vocale-texte en temps réel, transcription IA, correction et modes de ton adaptatifs.', status: 'deployed', status_label: 'Prototype', stack: ['Flutter', 'IA', 'Temps réel'], image_url: 'assets/projects/flowchat/', github_url: '#', category: 'Mobile' },
     { slug: 'prinfi', name: 'Prinfi — Impression & livraison', description: 'Plateforme Next.js intégrant paiements FedaPay, notifications WhatsApp (Twilio), suivi de commande et cache LRU.', status: 'deployed', status_label: 'Livré', stack: ['Next.js', 'Supabase', 'Twilio', 'FedaPay'], image_url: 'assets/projects/prinfi/', github_url: '#', category: 'Web' },
     { slug: 'mikwabo-trips', name: 'MI KWABO Trips — Tourisme', description: 'Plateforme multi-pages pour la promotion du tourisme béninois : marketplace, tunnel de paiement et dashboards voyageurs/prestataires.', status: 'deployed', status_label: 'Production', stack: ['HTML', 'CSS', 'JavaScript'], image_url: 'assets/projects/mikwabo-trips/', github_url: '#', category: 'Web' },
-    { slug: 'diasporaconnect', name: 'DiasporaConnect — Blockchain', description: 'Solution de transfert de fonds pour la diaspora basée sur Stellar/Soroban, smart contracts Rust et portefeuille Freighter.', status: 'progress', status_label: 'Hackathon', stack: ['Stellar', 'Soroban', 'Rust', 'Blockchain'], image_url: 'assets/projects/diasporaconnect/', github_url: '#', category: 'Blockchain' },
+    { slug: 'diasporaconnect', name: 'DiasporaConnect — Blockchain', description: 'Transfert de fonds pour la diaspora sur Stellar, avec smart contracts Soroban en Rust et portefeuille Freighter.', status: 'progress', status_label: 'Hackathon', stack: ['Stellar', 'Soroban', 'Rust', 'Blockchain'], image_url: 'assets/projects/diasporaconnect/', github_url: '#', category: 'Blockchain' },
     { slug: 'ai-teaching-engine', name: 'AI Dynamic Teaching Engine', description: 'Canvas pédagogique piloté par LLMs (DSL JSON) avec rendu WebGL/WebGPU via PixiJS, Konva.js et Fabric.js.', status: 'research', status_label: 'Recherche', stack: ['PixiJS', 'Konva', 'LLM', 'WebGL'], image_url: 'assets/projects/ai-teaching-engine/', github_url: '#', category: 'IA' },
     { slug: 'ideahub', name: 'IdeaHub — Marketplace d\'idées', description: 'Marketplace mondiale d\'idées B2C/B2B. Analyse des risques et priorisation du module B2B pour le MVP.', status: 'research', status_label: 'Concept', stack: ['Stratégie produit'], image_url: 'assets/projects/ideahub/', github_url: '#', category: 'Web' },
     { slug: 'automatisation-saas', name: 'Plateforme d\'automatisation SaaS', description: 'Documentation technique et diagrammes UML pour plateforme d\'automatisation avec connecteurs Make, WhatsApp, CRM et ERP.', status: 'deployed', status_label: 'Docs', stack: ['FastAPI', 'PostgreSQL', 'UML'], image_url: 'assets/projects/automatisation-saas/', github_url: '#', category: 'Web' },
@@ -183,13 +183,13 @@
     { slug: 'yobu', name: 'Yobu — AgriTech', description: 'Plateforme connectant producteurs agricoles aux acheteurs, améliorant la logistique et réduisant les pertes post-récolte.', status: 'progress', status_label: 'En cours', stack: ['Flutter', 'Supabase', 'AgriTech'], image_url: 'assets/projects/yobu/', github_url: '#', category: 'AgriTech' },
     { slug: 'shardoc', name: 'Shardoc — Partage de documents', description: 'Plateforme collaborative de partage de documents pour étudiants et enseignants, avec recherche intelligente et classement par catégories.', status: 'research', status_label: 'Concept', stack: ['Next.js', 'Supabase'], image_url: 'assets/projects/shardoc/', github_url: '#', category: 'EdTech' },
     { slug: 'stages-platform', name: 'Plateforme de gestion des stages', description: 'Plateforme de dépôt de candidatures, téléversement de documents et suivi des dossiers de stage.', status: 'research', status_label: 'Concept', stack: ['Web', 'Base de données'], image_url: 'assets/projects/stages-platform/', github_url: '#', category: 'Web' },
-    { slug: 'yonwa', name: 'Yonwa — Tourisme & culture', description: 'Plateforme de valorisation du patrimoine culturel et touristique béninois : destinations, artisans, guides et événements.', status: 'progress', status_label: 'En cours', stack: ['Flutter', 'Web', 'Tourisme'], image_url: 'assets/projects/yonwa/', github_url: '#', category: 'Web' },
+    { slug: 'yonwa', name: 'Yonwa — Tourisme & culture', description: 'Valorisation du patrimoine culturel et touristique béninois : destinations, artisans, guides et événements.', status: 'progress', status_label: 'En cours', stack: ['Flutter', 'Web', 'Tourisme'], image_url: 'assets/projects/yonwa/', github_url: '#', category: 'Web' },
     { slug: 'yorm', name: 'Yorm — Réseau social vocal', description: 'Réseau social de publication vocale pour professionnels ouest-africains, fil vertical TikTok-like, synthèse vocale OpenAI TTS.', status: 'progress', status_label: 'Prototype', stack: ['Flutter', 'Node.js', 'OpenAI', 'TypeScript'], image_url: 'assets/projects/yorm/', github_url: '#', category: 'Mobile' },
-    { slug: 'casaflex', name: 'CasaFlex — Logement', description: 'Plateforme mobile de logement pour villes secondaires d\'Afrique de l\'Ouest (pilote Parakou). Trois rôles : voyageur, hôte, agent.', status: 'progress', status_label: 'Prototype', stack: ['Flutter', 'Paiement mobile'], image_url: 'assets/projects/casaflex/', github_url: '#', category: 'Mobile' },
+    { slug: 'casaflex', name: 'CasaFlex — Logement', description: 'Logement dans les villes secondaires d\'Afrique de l\'Ouest, avec un pilote à Parakou et trois profils : voyageur, hôte et agent.', status: 'progress', status_label: 'Prototype', stack: ['Flutter', 'Paiement mobile'], image_url: 'assets/projects/casaflex/', github_url: '#', category: 'Mobile' },
     { slug: 'suena', name: 'SUEN / SUENA — Examens', description: 'Plateforme de gestion d\'examens multi-tenant offline-first avec chiffrement AES-256-GCM, SQLCipher et signatures HMAC.', status: 'progress', status_label: 'En cours', stack: ['Flutter', 'Electron', 'PostgreSQL', 'Cryptographie'], image_url: 'assets/projects/suena/', github_url: '#', category: 'EdTech' },
-    { slug: 'paybubble-sdk', name: 'PayBubble SDK — Paiement', description: 'SDK de paiement en bulle flottante intégré aux réseaux sociaux pour éliminer l\'abandon d\'achat lié aux redirections.', status: 'research', status_label: 'Prototype', stack: ['Flutter', 'Node.js', 'MTN MoMo', 'React'], image_url: 'assets/projects/paybubble-sdk/', github_url: '#', category: 'FinTech' },
-    { slug: 'evalia', name: 'Evalia — Évaluations', description: 'Plateforme d\'évaluation numérique des étudiants avec versions mobile (Flutter) et desktop (Electron).', status: 'research', status_label: 'Concept', stack: ['Flutter', 'Electron', 'Supabase'], image_url: 'assets/projects/evalia/', github_url: '#', category: 'EdTech' },
-    { slug: 'exalab', name: 'ExaLab — Préparation examens', description: 'Plateforme Flutter de préparation aux examens propulsée par l\'IA (Gemini), éditeur LaTeX, chat en streaming.', status: 'progress', status_label: 'En cours', stack: ['Flutter', 'Gemini', 'Supabase', 'IA'], image_url: 'assets/projects/exalab/', github_url: '#', category: 'EdTech' },
+    { slug: 'paybubble-sdk', name: 'PayBubble SDK — Paiement', description: 'SDK de paiement en bulle flottante : l\'achat se conclut dans le réseau social, sans redirection.', status: 'research', status_label: 'Prototype', stack: ['Flutter', 'Node.js', 'MTN MoMo', 'React'], image_url: 'assets/projects/paybubble-sdk/', github_url: '#', category: 'FinTech' },
+    { slug: 'evalia', name: 'Evalia — Évaluations', description: 'Évaluation numérique des étudiants, sur mobile (Flutter) et sur desktop (Electron).', status: 'research', status_label: 'Concept', stack: ['Flutter', 'Electron', 'Supabase'], image_url: 'assets/projects/evalia/', github_url: '#', category: 'EdTech' },
+    { slug: 'exalab', name: 'ExaLab — Préparation examens', description: 'Préparation aux examens assistée par l\'IA (Gemini), avec éditeur LaTeX et chat en streaming.', status: 'progress', status_label: 'En cours', stack: ['Flutter', 'Gemini', 'Supabase', 'IA'], image_url: 'assets/projects/exalab/', github_url: '#', category: 'EdTech' },
     { slug: 'fasthub', name: 'Fasthub — Éditeur LaTeX', description: 'Éditeur LaTeX moderne avec génération PDF, sauvegarde cloud, synchronisation et collaboration.', status: 'research', status_label: 'Concept', stack: ['Web', 'LaTeX', 'Cloud'], image_url: 'assets/projects/fasthub/', github_url: '#', category: 'Web' },
     { slug: 'corsia', name: 'Corsia — Paiement numérique', description: 'Solution de paiement QR Code et mobile money pour résoudre le problème de manque de monnaie dans les commerces.', status: 'research', status_label: 'Concept', stack: ['Flutter', 'Paiement mobile', 'QR'], image_url: 'assets/projects/corsia/', github_url: '#', category: 'FinTech' },
     { slug: 'ai-canvas', name: 'AI Canvas — Structuration d\'idées', description: 'Plateforme intelligente de brainstorming et structuration d\'idées avec assistance IA (Five Whys, mind mapping).', status: 'research', status_label: 'Concept', stack: ['IA', 'Web'], image_url: 'assets/projects/ai-canvas/', github_url: '#', category: 'IA' },
@@ -240,10 +240,10 @@
   }
 
   var STATIC_EVENTS = [
-    { date: 'Juin 2026', title: 'TV5MONDE — Les Nouveaux Boss', description: 'Candidature avec DiasporaConnect, après une analyse comparative de huit projets candidats pour identifier la soumission la plus solide.', place: 'Compétition internationale', kind: 'competition' },
+    { date: 'Juin 2026', title: 'TV5MONDE — Les Nouveaux Boss', description: 'Candidature avec DiasporaConnect, retenu après une analyse comparative de huit projets.', place: 'Compétition internationale', kind: 'competition' },
     { date: '2026', title: 'FCI4Africa — Open Call 1', description: 'Candidature pour une subvention de 50 000 € destinée à Yobu, plateforme agritech.', place: 'Bénin / Europe', kind: 'competition' },
-    { date: '2026', title: 'MIABE Hackathon — Groupe 17', description: 'Documentation blockchain et UX complète de DiasporaConnect produite pour la phase de sélection du hackathon.', place: 'Hackathon régional', kind: 'competition' },
-    { date: '2025', title: 'Falling Walls Lab — Finaliste', description: 'Sélection en finale de la compétition internationale, présentant les travaux de recherche appliquée du Mathematicians Research Lab.', place: 'Compétition internationale', kind: 'competition' },
+    { date: '2026', title: 'MIABE Hackathon — Groupe 17', description: 'Documentation blockchain et UX de DiasporaConnect pour la phase de sélection.', place: 'Hackathon régional', kind: 'competition' },
+    { date: '2025', title: 'Falling Walls Lab — Finaliste', description: 'Finaliste avec les travaux de recherche appliquée du Mathematicians Research Lab.', place: 'Compétition internationale', kind: 'competition' },
     { date: '2024 — présent', title: 'Mathematicians Research Lab', description: 'Co-fondation d\'une structure de recherche appliquée en mathématiques.', place: 'Initiative propre', kind: 'initiative' },
     { date: '2024 — présent', title: 'Club DevMa', description: 'Co-fondation d\'une communauté de développeurs étudiants à la FAST-UAC.', place: 'Initiative propre', kind: 'initiative' },
   ];
@@ -319,8 +319,8 @@
   }
 
   var STATIC_EXPERIENCES = [
-    { period: '2023 — 2026', role: 'Étudiant en Licence 3 MIA', description: 'Licence en Mathématiques, Informatique et Applications à FAST — Université d\'Abomey-Calavi. Travaux académiques et rapport de stage (Bithèque).', org: 'FAST-UAC' },
-    { period: '2024 — présent', role: 'Co-fondateur, Mathematicians Research Lab (MRL)', description: 'Lab de recherche appliquée — projets en optimisation de modèles IA (Fast-Latent Basis) et plateformes d\'intelligence économique.', org: 'MRL' },
+    { period: '2023 — 2026', role: 'Licence MIA — diplômé', description: 'Licence en Mathématiques, Informatique et Applications à la FAST, Université d\'Abomey-Calavi. Rapport de stage sur Bithèque.', org: 'FAST-UAC' },
+    { period: '2024 — présent', role: 'Co-fondateur, Mathematicians Research Lab (MRL)', description: 'Laboratoire de recherche appliquée : optimisation de modèles d\'IA (Fast-Latent Basis) et plateformes d\'intelligence économique.', org: 'MRL' },
     { period: '2024 — présent', role: 'Co-fondateur, Club DevMa', description: 'Communauté étudiante pour la formation pratique en développement et l\'organisation d\'ateliers et hackathons.', org: 'Club DevMa' },
     { period: '2025', role: 'Finaliste, Falling Walls Lab', description: 'Finaliste de la compétition internationale présentant des travaux de recherche appliquée.', org: 'Falling Walls Lab' },
     { period: '2026', role: 'Participant — MIABE Hackathon / Yobu / DiasporaConnect', description: 'Participation à des candidatures et hackathons régionaux pour les projets DiasporaConnect et Yobu.', org: 'Hackathons & concours' },
@@ -398,8 +398,13 @@
 
   if ('IntersectionObserver' in window) {
     revealObserver = new IntersectionObserver(function (entries) {
+      var order = 0;
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
+          var el = entry.target;
+          var delay = Math.min(order++, 5) * 70;
+          el.style.transitionDelay = delay + 'ms';
+          setTimeout(function () { el.style.transitionDelay = ''; }, delay + 750);
           entry.target.classList.add('is-visible');
           revealObserver.unobserve(entry.target);
         }
@@ -542,11 +547,14 @@
       bottomNavItems.forEach(function (item) {
         item.classList.toggle('is-active', item.dataset.section === current);
       });
+      document.querySelectorAll('.main-nav a').forEach(function (a) {
+        a.classList.toggle('is-active', a.getAttribute('href') === '#' + current);
+      });
     }, { passive: true });
   }
 
   // =========================================================
-  // 13. CONTACT FORM (placeholder)
+  // 13. CONTACT FORM (ouvre l'application e-mail)
   // =========================================================
   var contactForm = document.getElementById('contact-form');
   var formNote = document.getElementById('form-note');
@@ -554,11 +562,15 @@
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
+      var data = new FormData(contactForm);
+      var subject = 'Contact portfolio : ' + data.get('name');
+      var body = data.get('message') + '\n\n' + data.get('name') + '\n' + data.get('email');
+      window.location.href = 'mailto:georgeskorogone1@gmail.com?subject=' +
+        encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       if (formNote) {
-        formNote.textContent = 'Message reçu ! Je vous répondrai dans les 48h.';
+        formNote.textContent = 'Votre application e-mail s\'ouvre : il ne reste qu\'à envoyer le message.';
         formNote.style.color = 'var(--pastel-green-fg)';
       }
-      contactForm.reset();
     });
   }
 

@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" href="/icon.png" />
 <title>Georges Somboro Korogone — Mathématicien & Architecte logiciel</title>
@@ -25,10 +25,9 @@
 
 
 <header class="site-header">
+  <div class="scroll-rail" aria-hidden="true"><div id="scroll-rail-fill"></div></div>
   <div class="wrap">
-    <a href="#top" class="brand">
-      Georges
-    </a>
+    <a href="#top" class="brand">Georges Somboro Korogone</a>
 
     <nav class="main-nav" id="main-nav">
       <a href="#about">À propos</a>
@@ -55,9 +54,11 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <h1 class="hero-name" id="hero-name">Georges Somboro<br>Korogone</h1>
+        <h1 class="hero-name" id="hero-name">Georges Somboro Korogone</h1>
 
-        <p class="hero-title" id="hero-title">Développeur Full Stack &amp; Mathématicien appliqué.</p>
+        <p class="hero-title" id="hero-title">Développeur Full Stack &amp; mathématicien appliqué</p>
+
+        <p class="hero-intro">Je conçois des applications mobiles, web et desktop, du prototype à la mise en production, depuis Cotonou, au Bénin.</p>
 
         <div class="hero-ctas">
           <a href="#projets" class="btn btn-primary">Voir les projets</a>
@@ -68,7 +69,7 @@
       <div class="hero-portrait">
         
         <div class="portrait-frame">
-          <img src="assets/georges.png" alt="Portrait de Georges Somboro Korogone">
+          <img src="assets/georges.webp" width="1024" height="1536" alt="Portrait de Georges Somboro Korogone" fetchpriority="high">
         </div>
 
       </div>
@@ -81,13 +82,14 @@
       <div class="section-head reveal">
         <div>
           <h2 class="section-title">À propos</h2>
+          <p class="section-lead">Du code qui répond à des besoins réels.</p>
         </div>
       </div>
 
       <div class="about-grid">
         <div class="about-copy reveal">
-          <p>Je conçois et développe des applications mobiles, web et desktop complètes — du prototype à la mise en production — en intégrant l'intelligence artificielle, les paiements mobiles locaux (MTN MoMo, Moov Money, FedaPay, Wave) et des architectures offline-first pensées pour des contextes de connectivité limitée.</p>
-          <p>En parallèle, je mène une recherche appliquée en mathématiques autour de la compression et de l'accélération de modèles de diffusion (Fast-Latent Basis), avec pour fil conducteur l'idée que la vraie valeur d'une technologie se mesure à son utilité concrète, pas à sa sophistication.</p>
+          <p>Je développe des produits complets, de l'idée à la mise en production. J'y intègre l'intelligence artificielle, les paiements mobiles locaux (MTN MoMo, Moov Money, FedaPay, Wave) et des architectures offline-first, conçues pour rester fiables quand la connexion est limitée.</p>
+          <p>En parallèle, je mène une recherche appliquée en mathématiques sur la compression et l'accélération des modèles de diffusion (Fast-Latent Basis). Mon fil conducteur : une technologie vaut par son utilité concrète, pas par sa sophistication.</p>
 
           <h4>Domaines d'intervention</h4>
           <ul class="domains-list">
@@ -118,6 +120,7 @@
       <div class="section-head reveal">
         <div>
           <h2 class="section-title">Compétences</h2>
+          <p class="section-lead">Les technologies avec lesquelles je construis.</p>
         </div>
       </div>
 
@@ -194,41 +197,42 @@
       <div class="section-head reveal">
         <div>
           <h2 class="section-title">Services</h2>
+          <p class="section-lead">Ce que je peux concevoir et livrer pour vous.</p>
         </div>
       </div>
 
       <div class="services-grid">
         <div class="service-card reveal">
           <h3 class="service-title">Applications mobiles</h3>
-          <p class="service-desc">Conception et développement d'applications Flutter / React Native complètes, du prototype à la publication sur les stores.</p>
+          <p class="service-desc">Des applications Flutter et React Native complètes, du premier prototype à la publication sur les stores.</p>
         </div>
         <div class="service-card reveal">
           <h3 class="service-title">Plateformes web &amp; SaaS</h3>
-          <p class="service-desc">Sites et applications web full-stack (Next.js, React, Node.js) connectés à des bases de données modernes (Supabase, PostgreSQL).</p>
+          <p class="service-desc">Sites et applications full-stack avec Next.js, React et Node.js, adossés à Supabase ou PostgreSQL.</p>
         </div>
         <div class="service-card reveal">
           <h3 class="service-title">Applications desktop</h3>
-          <p class="service-desc">Outils de gestion et de synchronisation hors-ligne avec Electron, pour les contextes de connectivité limitée.</p>
+          <p class="service-desc">Des outils Electron qui fonctionnent hors ligne et se synchronisent quand le réseau revient.</p>
         </div>
         <div class="service-card reveal">
           <h3 class="service-title">Intégration de l'IA</h3>
-          <p class="service-desc">Agents intelligents, automatisation par LLM, moteurs de recommandation et pipelines RAG intégrés à vos produits existants.</p>
+          <p class="service-desc">Agents, automatisation par LLM, recommandation et pipelines RAG, intégrés à vos produits existants.</p>
         </div>
         <div class="service-card reveal">
           <h3 class="service-title">Paiement &amp; intégrations locales</h3>
-          <p class="service-desc">Mobile money (MTN MoMo, Moov, Orange, Wave), FedaPay, notifications WhatsApp — pour coller aux usages réels du marché.</p>
+          <p class="service-desc">Mobile Money (MTN MoMo, Moov, Orange, Wave), FedaPay et notifications WhatsApp, au plus près des usages du marché.</p>
         </div>
         <div class="service-card reveal">
           <h3 class="service-title">Architecture &amp; blockchain</h3>
-          <p class="service-desc">Architectures logicielles évolutives, et solutions blockchain / Web3 appliquées (Stellar, Soroban) pour des cas d'usage concrets.</p>
+          <p class="service-desc">Des architectures évolutives et des solutions Web3 (Stellar, Soroban) pour des cas d'usage concrets.</p>
         </div>
         <div class="service-card reveal">
           <h3 class="service-title">Design produit</h3>
-          <p class="service-desc">Systèmes de design complets : palettes, typographies, composants réutilisables, pour une identité visuelle propre à chaque projet.</p>
+          <p class="service-desc">Palettes, typographies et composants réutilisables : une identité visuelle propre à chaque projet.</p>
         </div>
         <div class="service-card reveal">
           <h3 class="service-title">Documents &amp; dossiers</h3>
-          <p class="service-desc">Rapports de stage, mémoires, dossiers institutionnels, pitchs et présentations — en LaTeX, Word ou PowerPoint.</p>
+          <p class="service-desc">Rapports, mémoires, dossiers institutionnels et présentations soignés, en LaTeX, Word ou PowerPoint.</p>
         </div>
       </div>
     </div>
@@ -240,6 +244,7 @@
       <div class="section-head reveal">
         <div>
           <h2 class="section-title">Projets</h2>
+          <p class="section-lead">Une sélection de produits, livrés ou en construction.</p>
         </div>
       </div>
 
@@ -256,6 +261,7 @@
       <div class="section-head reveal">
         <div>
           <h2 class="section-title">Expérience</h2>
+          <p class="section-lead">Mon parcours académique et mes engagements.</p>
         </div>
       </div>
 
@@ -270,6 +276,7 @@
       <div class="section-head reveal">
         <div>
           <h2 class="section-title">Événements</h2>
+          <p class="section-lead">Compétitions, candidatures et initiatives.</p>
         </div>
       </div>
 
@@ -284,6 +291,7 @@
       <div class="section-head reveal">
         <div>
           <h2 class="section-title">Articles</h2>
+          <p class="section-lead">Notes de recherche et retours de terrain.</p>
         </div>
       </div>
 
@@ -332,7 +340,7 @@
             <label for="message">Message</label>
             <textarea id="message" name="message" placeholder="Décrivez votre projet ou votre question..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Envoyer le message</button>
+          <button type="submit" class="btn btn-primary btn-block">Envoyer le message</button>
           <p class="form-note" id="form-note"></p>
         </form>
       </div>
