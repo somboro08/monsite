@@ -1,9 +1,13 @@
 # Configuration Netlify
 #
-# Secrets scanning : la valeur de la variable EMAIL_FROM_NAME apparaît
-# dans les fichiers listés ci-dessous (texte du portfolio, faux positif),
-# et celle de PORT dans icon.png (octets binaires). Ces chemins sont donc
-# exclus du scan pour ne pas faire échouer le build.
+# Secrets scanning :
+# - SECRETS_SCAN_OMIT_KEYS : EMAIL_FROM_NAME est un simple nom d'expéditeur
+#   (lu depuis l'env par netlify/functions/contact.mjs) et PORT une valeur de
+#   configuration. Ces deux clés ne sont donc pas des secrets : elles sont
+#   exclues du scan, quelle que soit leur valeur.
+# - SECRETS_SCAN_OMIT_PATHS : chemins où la valeur de EMAIL_FROM_NAME
+#   apparaît dans le texte du portfolio (faux positif).
 
 [build.environment]
+SECRETS_SCAN_OMIT_KEYS = "EMAIL_FROM_NAME,PORT"
 SECRETS_SCAN_OMIT_PATHS = "dis.md,script.js,icon.png,ressource/Portfolio-Georges-Somboro-Korogone.md"
