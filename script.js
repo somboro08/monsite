@@ -554,23 +554,74 @@
   }
 
   // =========================================================
-  // 13. CONTACT FORM (ouvre l'application e-mail)
+  // 13. CONTACT FORM (envoi via la fonction Netlify /api/contact)
   // =========================================================
   var contactForm = document.getElementById('contact-form');
-  var formNote = document.getElementById('form-note');
 
   if (contactForm) {
+    var formFields = document.getElementById('form-fields');
+    var formNote = document.getElementById('form-note');
+    var formSuccess = document.getElementById('form-success');
+    var submitLabel = document.getElementById('form-submit-label');
+
+    var setSending = function (sending) {
+      contactForm.classList.toggle('is-sending', sending);
+      contactForm.setAttribute('aria-busy', sending ? 'true' : 'false');
+      formFields.disabled = sending;
+      submitLabel.textContent = sending ? 'Envoi en cours…' : 'Envoyer le message';
+    };
+
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var data = new FormData(contactForm);
-      var subject = 'Contact portfolio : ' + data.get('name');
-      var body = data.get('message') + '\n\n' + data.get('name') + '\n' + data.get('email');
-      window.location.href = 'mailto:georgeskorogone1@gmail.com?subject=' +
-        encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      if (formNote) {
-        formNote.textContent = 'Votre application e-mail s\'ouvre : il ne reste qu\'à envoyer le message.';
-        formNote.style.color = 'var(--pastel-green-fg)';
-      }
+      // à lire avant de désactiver les champs, sinon FormData est vide
+      var payload = Object.fromEntries(new FormData(contactForm));
+      formNote.textContent = '';
+      setSending(true);
+
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          return res.json();
+        })
+        .then(function (result) {
+          if (!result.ok) throw new Error('send_failed');
+          setSending(false);
+          contactForm.reset();
+          document.getElementById('form-success-mail').textContent = result.confirmed
+            ? 'Une confirmation vient d\'être envoyée à ' + payload.email + '.'
+            : '';
+          formFields.hidden = true;
+          formSuccess.hidden = false;
+          formSuccess.focus({ preventScroll: true });
+          formSuccess.scrollIntoView({ block: 'center' });
+        })
+        .catch(function (err) {
+          setSending(false);
+          var reason = err.message === '429'
+            ? 'Trop de tentatives, réessayez dans une minute.'
+            : err.message === '400'
+              ? 'Vérifiez votre nom, votre adresse e-mail et votre message.'
+              : 'L\'envoi a échoué. Réessayez dans un instant.';
+          formNote.textContent = reason + ' Vous pouvez aussi ';
+          var link = document.createElement('a');
+          link.href = 'mailto:georgeskorogone1@gmail.com?subject=' +
+            encodeURIComponent('Contact portfolio : ' + payload.name) +
+            '&body=' + encodeURIComponent(payload.message);
+          link.textContent = 'm\'écrire directement';
+          formNote.append(link, '.');
+          formNote.scrollIntoView({ block: 'nearest' });
+        });
+    });
+
+    document.getElementById('form-again').addEventListener('click', function () {
+      formSuccess.hidden = true;
+      formFields.hidden = false;
+      document.getElementById('name').focus();
     });
   }
 

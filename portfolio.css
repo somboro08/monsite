@@ -149,6 +149,28 @@ html[data-theme="dark"] .status-progress{background:#2e2614;color:#e3b95b}
 .field textarea{min-height:140px;resize:vertical}
 .form-note{font-size:.9rem;color:var(--muted);text-align:center}
 
+[hidden]{display:none!important}
+.form-fields{display:flex;flex-direction:column;gap:18px;border:0;min-width:0}
+.form-fields:disabled .field{opacity:.55}
+.form-note{scroll-margin-bottom:96px}
+.form-note:empty{display:none}
+.form-note a{text-decoration:underline}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.spinner{display:none;width:16px;height:16px;margin-right:10px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.is-sending .spinner{display:inline-block}
+.is-sending .btn{cursor:progress;translate:0}
+.form-success{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:36px 24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.form-success svg{width:64px;height:64px;fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.form-success circle{stroke-dasharray:151;animation:draw .6s ease both}
+.form-success path{stroke-dasharray:34;animation:draw-check .4s .45s ease both}
+.form-success h3{font-size:1.3rem}
+.form-success p{color:var(--muted);text-wrap:balance}
+.form-success-mail{font-size:.9rem;overflow-wrap:anywhere}
+.form-success .btn{margin-top:8px}
+@keyframes spin{to{rotate:360deg}}
+@keyframes draw{from{stroke-dashoffset:151}}
+@keyframes draw-check{from{stroke-dashoffset:34}}
+
 /* Pied de page */
 .site-footer{border-top:1px solid var(--line);padding:26px 0;font-size:.88rem;color:var(--muted)}
 .site-footer .wrap{display:flex;justify-content:space-between;align-items:center}
@@ -197,4 +219,6 @@ html[data-theme="dark"] .status-progress{background:#2e2614;color:#e3b95b}
   .bottom-nav-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
   .bottom-nav-item.is-active{color:var(--accent)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}
+  .spinner{animation:spin 1.4s linear infinite!important}
+}

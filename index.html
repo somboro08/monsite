@@ -328,20 +328,33 @@
         </div>
 
         <form class="reveal" id="contact-form">
-          <div class="field">
-            <label for="name">Nom</label>
-            <input type="text" id="name" name="name" placeholder="Votre nom" required>
+          <fieldset class="form-fields" id="form-fields">
+            <div class="field">
+              <label for="name">Nom</label>
+              <input type="text" id="name" name="name" placeholder="Votre nom" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="vous@exemple.com" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Décrivez votre projet ou votre question..." maxlength="5000" required></textarea>
+            </div>
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="btn btn-primary btn-block" id="form-submit">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="form-submit-label">Envoyer le message</span>
+            </button>
+          </fieldset>
+          <p class="form-note" id="form-note" role="alert"></p>
+          <div class="form-success" id="form-success" tabindex="-1" hidden>
+            <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L37 19"/></svg>
+            <h3>Message envoyé</h3>
+            <p>J'ai bien reçu votre message et je vous contacterai dès que possible.</p>
+            <p class="form-success-mail" id="form-success-mail"></p>
+            <button type="button" class="btn btn-ghost" id="form-again">Envoyer un autre message</button>
           </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="vous@exemple.com" required>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Décrivez votre projet ou votre question..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">Envoyer le message</button>
-          <p class="form-note" id="form-note"></p>
         </form>
       </div>
     </div>
