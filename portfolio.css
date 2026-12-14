@@ -50,8 +50,7 @@ ul{list-style:none}
 .hero-below>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
 .hero-portrait{order:-1;width:100%;max-width:min(340px,max(240px,38vh))}
 .portrait-frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:24px;background:linear-gradient(180deg,var(--tint),color-mix(in srgb,var(--accent) 14%,var(--bg)));animation:portrait-in 1s cubic-bezier(.2,.7,.2,1) both}
-/* cadrage zoomé sur le visage */
-.portrait-frame img{position:absolute;width:125%;max-width:none;height:auto;left:-16.2%;top:-11.5%}
+.portrait-frame img{width:100%;height:100%;object-fit:cover}
 .hero-copy>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
 .hero-name{font-size:clamp(2.3rem,5.6vw,4.2rem);line-height:1.05;font-weight:500;letter-spacing:-.04em;text-wrap:balance;animation-delay:.12s!important}
 .hn-line{display:block}
@@ -92,6 +91,13 @@ ul{list-style:none}
 /* À propos */
 .about-grid{display:flex;flex-direction:column;align-items:center;gap:40px}
 .about-copy{max-width:760px}
+.about-photo{width:100%;max-width:300px}
+.about-photo img{width:100%;border-radius:24px;border:1px solid var(--line)}
+@media (min-width:900px){
+  .about-grid{display:grid;grid-template-columns:300px minmax(0,1fr);justify-items:center;align-items:center;column-gap:56px}
+  .about-photo img{rotate:-2deg}
+  .about-side{grid-column:1/-1}
+}
 .about-copy p{font-size:1.12rem;line-height:1.75;text-wrap:pretty}
 .about-copy p+p{margin-top:18px;color:var(--muted)}
 .about-copy h4,.about-side h4{margin:40px 0 16px;font-size:.95rem;font-weight:700}
@@ -232,8 +238,8 @@ html[data-theme="dark"] .status-progress{background:#2e2614;color:#e3b95b}
   .hero{padding:0 0 56px}
   .hero>.wrap{padding:0;gap:28px}
   .hero-portrait{max-width:none}
-  .portrait-frame{aspect-ratio:1/1;border-radius:0 0 28px 28px}
-  .portrait-frame img{width:112%;left:-9.4%;top:-15.5%}
+  .portrait-frame{aspect-ratio:10/11;border-radius:0 0 28px 28px}
+  .portrait-frame img{object-position:50% 37%}
   .hero-copy{width:100%;padding:0 22px}
   .hero-below{padding:0 22px}
   .hero-ctas{flex-direction:column}
