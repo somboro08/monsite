@@ -378,7 +378,7 @@
           var el = document.getElementById(fields[key]);
           if (el && map[key]) {
             if (key === 'hero_name_html') {
-              el.innerHTML = map[key];
+              el.innerHTML = splitName(map[key]);
             } else {
               el.textContent = map[key];
               if (key === 'stat_projects') el.setAttribute('data-count-to', map[key]);
@@ -636,6 +636,20 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  // Nom du hero sur deux lignes : prénoms en haut, nom de famille en bas.
+  // Si Supabase renvoie déjà un <br>, on garde tel quel (HTML préservé).
+  function splitName(html) {
+    var raw = html == null ? '' : String(html);
+    if (!raw || /<br\s*\/?>/i.test(raw)) return raw;
+    var probe = document.createElement('div');
+    probe.innerHTML = raw;
+    var words = (probe.textContent || '').trim().split(/\s+/);
+    if (words.length < 2) return raw;
+    var last = words.pop();
+    return '<span class="hn-line">' + esc(words.join(' ')) + '</span>' +
+           '<span class="hn-line">' + esc(last) + '</span>';
   }
 
   // =========================================================
