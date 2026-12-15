@@ -240,12 +240,10 @@
   }
 
   var STATIC_EVENTS = [
-    { date: 'Juin 2026', title: 'TV5MONDE — Les Nouveaux Boss', description: 'Candidature avec DiasporaConnect, retenu après une analyse comparative de huit projets.', place: 'Compétition internationale', kind: 'competition' },
-    { date: '2026', title: 'FCI4Africa — Open Call 1', description: 'Candidature pour une subvention de 50 000 € destinée à Yobu, plateforme agritech.', place: 'Bénin / Europe', kind: 'competition' },
-    { date: '2026', title: 'MIABE Hackathon — Groupe 17', description: 'Documentation blockchain et UX de DiasporaConnect pour la phase de sélection.', place: 'Hackathon régional', kind: 'competition' },
-    { date: '2025', title: 'Falling Walls Lab — Finaliste', description: 'Finaliste avec les travaux de recherche appliquée du Mathematicians Research Lab.', place: 'Compétition internationale', kind: 'competition' },
-    { date: '2024 — présent', title: 'Mathematicians Research Lab', description: 'Co-fondation d\'une structure de recherche appliquée en mathématiques.', place: 'Initiative propre', kind: 'initiative' },
-    { date: '2024 — présent', title: 'Club DevMa', description: 'Co-fondation d\'une communauté de développeurs étudiants à la FAST-UAC.', place: 'Initiative propre', kind: 'initiative' },
+   { date: '2026', title: 'MIABE Hackathon — Groupe 17', description: 'Hackathon de meilleur solution numerique basée sur le  blockchain .', place: 'Hackathon régional', kind: 'competition' },
+    { date: '2025', title: 'Falling Walls Lab — Finaliste', description: 'Finaliste au concour de pitch international du falling wall lab berlin 2025.', place: 'Compétition internationale', kind: 'competition' },
+    { date: '2024 — présent', title: 'Mathematicians Research Lab', description: 'Co-fondation d\'une unité de recherche appliquée en mathématiques.', place: 'Initiative propre', kind: 'initiative' },
+    { date: '2024 — présent', title: 'Club DevMa', description: 'Co-fondation d\'une communauté de développeurs étudiants à la FAST-UAC et UP .', place: 'Initiative propre', kind: 'initiative' },
   ];
 
   /* ---------- Articles ---------- */
@@ -319,10 +317,10 @@
   }
 
   var STATIC_EXPERIENCES = [
-    { period: '2023 — 2026', role: 'Licence MIA — diplômé', description: 'Licence en Mathématiques, Informatique et Applications à la FAST, Université d\'Abomey-Calavi. Rapport de stage sur Bithèque.', org: 'FAST-UAC' },
-    { period: '2024 — présent', role: 'Co-fondateur, Mathematicians Research Lab (MRL)', description: 'Laboratoire de recherche appliquée : optimisation de modèles d\'IA (Fast-Latent Basis) et plateformes d\'intelligence économique.', org: 'MRL' },
+    { period: '2022 — 2025', role: 'Licence MIA — diplômé', description: 'Licence en Mathématiques, Informatique et Applications à la FAST, Université d\'Abomey-Calavi.', org: 'FAST-UAC' },
+    { period: '2024 — présent', role: 'Co-fondateur, Mathematicians Research Lab (MRL)', description: 'Unité de recherche appliquée : optimisation de modèles d\'IA (Fast-Latent Basis) et plateformes d\'intelligence économique.', org: 'MRL' },
     { period: '2024 — présent', role: 'Co-fondateur, Club DevMa', description: 'Communauté étudiante pour la formation pratique en développement et l\'organisation d\'ateliers et hackathons.', org: 'Club DevMa' },
-    { period: '2025', role: 'Finaliste, Falling Walls Lab', description: 'Finaliste de la compétition internationale présentant des travaux de recherche appliquée.', org: 'Falling Walls Lab' },
+    { period: '2025', role: 'Finaliste, Falling Walls Lab', description: 'Finaliste de la compétition internationale de pitch de solutiovanten innovante .', org: 'Falling Walls Lab' },
     { period: '2026', role: 'Participant — MIABE Hackathon / Yobu / DiasporaConnect', description: 'Participation à des candidatures et hackathons régionaux pour les projets DiasporaConnect et Yobu.', org: 'Hackathons & concours' },
   ];
 
